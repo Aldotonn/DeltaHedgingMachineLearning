@@ -65,6 +65,10 @@ M_Q and M_T are two Hull-White regressions. In training each day counts 1 − ρ
 - **With the vol-of-vol router they are almost the same on average.**
 - **Hedging error, for information only:** 8.68 bp of S for the vol-of-vol blend and 8.66 for the VIX blend, against 8.66 for one Hull-White regression. With two such similar estimators, routing changes little. The same ρ can route the networks of Task 3, where the two estimators can differ more.
 
+## 5. The linked gate
+
+`regime_gate.py` (under 1 minute, output in `gate_output/`) uses the trained classifier as ρ: on calm days the probability of the 5-day alarm (`TASK2_EARLY_WARNING.md`), on turbulent days the probability that turbulence continues. Before a vol-of-vol start the average ρ is 0.26, against 0.14 for ρ(v; τ, s). The hedging error does not improve: calls 8.92 bp and puts 8.45, against 8.89 and 8.45 for one Hull-White regression. Full explanation in `latex/TASK1_TASK2_report.pdf`.
+
 ## Choices to know
 
 - **Training label.** The 756-day rule has no value before December 2012, but the first window is 2010 to 2012. In training the threshold is the 80th percentile of the 36-month window itself. The test uses the original rule.
