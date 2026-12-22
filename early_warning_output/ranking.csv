@@ -1,13 +1,49 @@
-label,period,metric,share_before_start,signal,market,gain_low,gain_high
-vov,2013-2019,AUC,0.0614,0.8448,0.9000,0.0131,0.1002
-vov,2013-2019,average precision,0.0614,0.3739,0.4232,-0.0840,0.2111
-vov,2013-2016,AUC,0.0727,0.8886,0.9121,-0.0193,0.0672
-vov,2013-2016,average precision,0.0727,0.4420,0.5336,-0.0776,0.2840
-vov,2017-2019,AUC,0.0467,0.7664,0.8844,0.0368,0.1993
-vov,2017-2019,average precision,0.0467,0.3005,0.3292,-0.0511,0.2452
-vix,2013-2019,AUC,0.0939,0.8584,0.8432,-0.0307,-0.0009
-vix,2013-2019,average precision,0.0939,0.4092,0.3625,-0.0949,-0.0041
-vix,2013-2016,AUC,0.0911,0.8556,0.8471,-0.0251,0.0069
-vix,2013-2016,average precision,0.0911,0.4267,0.3855,-0.1018,0.0214
-vix,2017-2019,AUC,0.0980,0.8664,0.8387,-0.0515,-0.0050
-vix,2017-2019,average precision,0.0980,0.3985,0.3379,-0.1062,-0.0195
+label,period,metric,inputs,share_before_start,value,gain_low,gain_high
+vov,2013-2019,AUC,signal,0.0614,0.8448,0.0000,0.0000
+vov,2013-2019,AUC,market,0.0614,0.9000,0.0131,0.1002
+vov,2013-2019,AUC,har_rv,0.0614,0.8304,-0.0916,0.0550
+vov,2013-2019,AUC,har_own,0.0614,0.8656,-0.0228,0.0685
+vov,2013-2019,average precision,signal,0.0614,0.3739,0.0000,0.0000
+vov,2013-2019,average precision,market,0.0614,0.4232,-0.0840,0.2111
+vov,2013-2019,average precision,har_rv,0.0614,0.2929,-0.2224,0.1011
+vov,2013-2019,average precision,har_own,0.0614,0.3529,-0.1680,0.1284
+vov,2013-2016,AUC,signal,0.0727,0.8886,0.0000,0.0000
+vov,2013-2016,AUC,market,0.0727,0.9121,-0.0193,0.0672
+vov,2013-2016,AUC,har_rv,0.0727,0.8529,-0.1250,0.0330
+vov,2013-2016,AUC,har_own,0.0727,0.8918,-0.0481,0.0532
+vov,2013-2016,average precision,signal,0.0727,0.4420,0.0000,0.0000
+vov,2013-2016,average precision,market,0.0727,0.5336,-0.0776,0.2840
+vov,2013-2016,average precision,har_rv,0.0727,0.3289,-0.3383,0.0917
+vov,2013-2016,average precision,har_own,0.0727,0.3957,-0.2110,0.1552
+vov,2017-2019,AUC,signal,0.0467,0.7664,0.0000,0.0000
+vov,2017-2019,AUC,market,0.0467,0.8844,0.0368,0.1993
+vov,2017-2019,AUC,har_rv,0.0467,0.8464,0.0338,0.1283
+vov,2017-2019,AUC,har_own,0.0467,0.8246,-0.0288,0.1543
+vov,2017-2019,average precision,signal,0.0467,0.3005,0.0000,0.0000
+vov,2017-2019,average precision,market,0.0467,0.3292,-0.0511,0.2452
+vov,2017-2019,average precision,har_rv,0.0467,0.3040,-0.1189,0.3066
+vov,2017-2019,average precision,har_own,0.0467,0.3345,-0.1657,0.2646
+vix,2013-2019,AUC,signal,0.0939,0.8584,0.0000,0.0000
+vix,2013-2019,AUC,market,0.0939,0.8432,-0.0307,-0.0009
+vix,2013-2019,AUC,har_rv,0.0939,0.7591,-0.1468,-0.0565
+vix,2013-2019,AUC,har_own,0.0939,0.8526,-0.0126,0.0000
+vix,2013-2019,average precision,signal,0.0939,0.4092,0.0000,0.0000
+vix,2013-2019,average precision,market,0.0939,0.3625,-0.0949,-0.0041
+vix,2013-2019,average precision,har_rv,0.0939,0.2737,-0.2113,-0.0504
+vix,2013-2019,average precision,har_own,0.0939,0.4030,-0.0236,0.0126
+vix,2013-2016,AUC,signal,0.0911,0.8556,0.0000,0.0000
+vix,2013-2016,AUC,market,0.0911,0.8471,-0.0251,0.0069
+vix,2013-2016,AUC,har_rv,0.0911,0.7702,-0.1437,-0.0298
+vix,2013-2016,AUC,har_own,0.0911,0.8496,-0.0161,0.0010
+vix,2013-2016,average precision,signal,0.0911,0.4267,0.0000,0.0000
+vix,2013-2016,average precision,market,0.0911,0.3855,-0.1018,0.0214
+vix,2013-2016,average precision,har_rv,0.0911,0.2404,-0.2740,-0.0797
+vix,2013-2016,average precision,har_own,0.0911,0.4153,-0.0279,0.0092
+vix,2017-2019,AUC,signal,0.0980,0.8664,0.0000,0.0000
+vix,2017-2019,AUC,market,0.0980,0.8387,-0.0515,-0.0050
+vix,2017-2019,AUC,har_rv,0.0980,0.7388,-0.2180,-0.0522
+vix,2017-2019,AUC,har_own,0.0980,0.8609,-0.0156,0.0028
+vix,2017-2019,average precision,signal,0.0980,0.3985,0.0000,0.0000
+vix,2017-2019,average precision,market,0.0980,0.3379,-0.1062,-0.0195
+vix,2017-2019,average precision,har_rv,0.0980,0.3642,-0.1747,0.0658
+vix,2017-2019,average precision,har_own,0.0980,0.3883,-0.0447,0.0238

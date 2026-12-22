@@ -1,6 +1,6 @@
 # Task 2, early warning: fewer false alarms at the start of turbulence
 
-Code: `regime_early_warning.py` (run `regime_classifier.py` first; about 1 minute). Output in `early_warning_output/`.
+Code: `regime_early_warning.py` (run `regime_classifier.py` first; about 2 minutes). Output in `early_warning_output/`.
 Protocol as always: 36 training months, next month as test, 84 times.
 
 ## Result
@@ -40,6 +40,22 @@ A warning is right if turbulence starts within the next 5 trading days. All rows
 
 - **Vol-of-vol: yes.** The 90% interval of the gain is 0.01 to 0.10. The most useful input is the maturity slope: when short maturities become expensive compared with long ones, a start is more likely.
 - **VIX: no.** The VIX already contains this information, and the extra inputs only add noise.
+
+## Compared with HAR
+
+HAR (Corsi, 2009) forecasts volatility with a linear regression on the volatility of the last 1, 5 and 22 days. We fit it in every 36-month window to forecast the next 5 days, then turn the forecast into a probability with the same logistic regression and the same 30% cut.
+
+| Probability above 30% | Vol-of-vol: warnings | Right | Starts (of 21) | AUC | VIX: warnings | Right | Starts (of 42) | AUC |
+|---|---|---|---|---|---|---|---|---|
+| HAR on SPY volatility | 19 | 47% | 5 | 0.83 | 50 | 52% | 19 | 0.76 |
+| HAR on the signal of the label | 25 | 56% | 9 | 0.87 | 139 | 41% | 34 | 0.85 |
+| Signal only | 4 | 100% | 1 | 0.85 | 134 | 43% | 37 | 0.86 |
+| Signal and market inputs | 53 | 57% | 14 | 0.90 | 169 | 33% | 32 | 0.84 |
+
+- **HAR gives few false alarms because it warns rarely.** It misses most starts of the vol-of-vol regime.
+- **With the same number of warnings (53, vol-of-vol)** 42% are right for HAR on SPY, 49% for HAR on the signal, 57% for the model with market inputs.
+- **For the VIX regime** HAR on the VIX is about as good as the VIX alone: the 5 and 22-day averages add nothing.
+- **Limit of this test:** HAR is designed for intraday realised volatility. We only have daily returns, which are noisier, so a HAR on intraday data could do better.
 
 ## What still cannot be seen
 

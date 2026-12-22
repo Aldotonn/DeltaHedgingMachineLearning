@@ -20,6 +20,13 @@ Input sets, all known at t0
     VRP    log(VIX / realised volatility), a proxy of the variance risk premium
     DVIX5  change of log VIX over 5 days
     RET5   SPY log return over 5 days
+  har_rv : forecast of the HAR model of Corsi (2009) for SPY volatility over the next 5 days: a linear
+           regression on the volatility of the last 1, 5 and 22 days. We only have daily returns, so
+           volatility is the root mean square of daily returns and not an intraday measure.
+  har_own: the same model on the quantity behind the label (daily changes of average IV for
+           vol-of-vol, log VIX for the VIX), relative to the threshold.
+The HAR regressions are fitted in the same 36-month window; the logistic regression then turns their
+forecast into a probability, so all rows of the comparison use the same cut.
 
 PROTOCOL (Task 1): train on 36 months, test on the next one, 84 times. A training day is used only if
 its 5-day window ends before the test month. Results are also split in 2013-2016, the period used to
@@ -46,8 +53,10 @@ from task1_preprocessing import TRAIN_MONTHS, filter_panel
 HERE = Path(__file__).resolve().parent
 HORIZON, PENALTY_C, CUTS = 5, 0.1, (0.5, 0.3)
 MARKET = ['TERM', 'SKEW', 'VRP', 'DVIX5', 'RET5']
-INPUTS = {'signal': ['GAP'], 'market': ['GAP', *MARKET]}
-NAMES = {'signal': 'Signal only', 'market': 'Signal and market inputs'}
+INPUTS = {'signal': ['GAP'], 'market': ['GAP', *MARKET], 'har_rv': ['HAR_RV'], 'har_own': ['HAR_OWN']}
+NAMES = {'signal': 'Signal only', 'market': 'Signal and market inputs', 'har_rv': 'HAR on SPY volatility',
+         'har_own': 'HAR on the signal of the label'}
+HAR_DAYS = (1, 5, 22)
 LABELS = {k: LABELS[k] for k in ('vov', 'vix')}
 PERIODS = {'2013-2019': ('2013', '2019'), '2013-2016': ('2013', '2016'), '2017-2019': ('2017', '2019')}
 
@@ -70,7 +79,24 @@ def warning_table(raw):
     table['VRP'] = np.log(table.VIX / table.RV)
     table['DVIX5'] = np.log(table.VIX).diff(5)
     table['RET5'] = table.SPY_LOG_RET.rolling(5).sum()
+    df = raw.assign(QUOTE_DATE=pd.to_datetime(raw.QUOTE_DATE))
+    iv_change = filter_panel(df)[0].groupby('QUOTE_DATE').IV_DELTA.mean().shift(1) * 100    # known at the close
+    for name, x, volatility in (('rv', table.SPY_LOG_RET * 100, True), ('vov', iv_change, True),
+                                ('vix', np.log(table.VIX), False)):
+        x = x.reindex(table.index)
+        for days in HAR_DAYS:
+            table[f'har_{name}_{days}'] = np.sqrt((x**2).rolling(days).mean()) if volatility else x.rolling(days).mean()
+        table[f'har_{name}_next'] = table[f'har_{name}_{HORIZON}'].shift(-HORIZON)
     return table
+
+
+def har_forecast(name, window, days):
+    """HAR forecast of the next HORIZON days, fitted on the window without its last HORIZON days,
+    whose outcome is not known yet."""
+    cols = [f'har_{name}_{d}' for d in HAR_DAYS]
+    known = window.iloc[:-HORIZON].dropna(subset=cols)
+    beta, *_ = np.linalg.lstsq(np.column_stack([np.ones(len(known)), known[cols]]), known[f'har_{name}_next'], rcond=None)
+    return beta[0] + days[cols] @ beta[1:]
 
 
 def start_within(on, horizon=HORIZON):
@@ -91,17 +117,24 @@ def walk_forward(table, k):
         limit = train[f'signal_{k}'].quantile(PERCENTILE)       # threshold of the window, as in regime_classifier
         on = (train[f'signal_{k}'] > limit).astype(float)
         y = start_within(on)                                    # missing for the last 5 days: they are dropped
-        train = train.assign(GAP=np.log(train[f'carried_{k}'] / limit))[(on == 0) & y.notna()]
-        y = y[train.index]
         test = table[(table.YM == month) & (table[f'today_{k}'] == 0)]
         if test.empty:
             continue
-        test = test.assign(GAP=test[f'gap_{k}'])
+        window, periods = train, []
+        test_limit = test[f'carried_{k}'] / np.exp(test[f'gap_{k}'])
+        for d, threshold in ((train, limit), (test, test_limit)):
+            own = har_forecast(k, window, d)
+            periods.append(d.assign(GAP=np.log(d[f'carried_{k}'] / threshold), HAR_RV=har_forecast('rv', window, d),
+                                    HAR_OWN=(own if k == 'vix' else np.log(own)) - np.log(threshold)))
+        train, test = periods
+        train = train[(on == 0) & y.notna()]
+        y = y[train.index]
         res = pd.DataFrame({'start': outcome.reindex(test.index)})
         for name, cols in INPUTS.items():
             centre, scale = train[cols].median(), train[cols].std()
             Z, Z_test = (((d[cols] - centre) / scale).clip(-5, 5) for d in (train, test))
-            fit = LogisticRegression(C=PENALTY_C, max_iter=1000).fit(Z, y)
+            use = Z.notna().all(axis=1)                 # the 22-day average is missing on the first two days
+            fit = LogisticRegression(C=PENALTY_C, max_iter=1000).fit(Z[use], y[use])
             res[f'prob_{name}'] = fit.predict_proba(Z_test)[:, 1]
             coefs.append({'test_month': str(month), 'label': k, 'inputs': name, 'n_train': len(y),
                           'positive_days': int(y.sum()), **dict(zip(cols, fit.coef_[0]))})
@@ -157,7 +190,7 @@ def starts_table(daily, rules):
 
 
 def ranking_table(daily, block=21, reps=1000):
-    """AUC and average precision, and 90% block-bootstrap interval of the gain from the market inputs."""
+    """AUC and average precision, and 90% block-bootstrap intervals of the gain over the signal alone."""
     rng, rows = np.random.default_rng(0), []
     for k in LABELS:
         for period, (a, b) in PERIODS.items():
@@ -165,11 +198,13 @@ def ranking_table(daily, block=21, reps=1000):
             y, p = d.start.to_numpy(), {n: d[f'prob_{n}'].to_numpy() for n in INPUTS}
             first = rng.integers(0, len(d) - block + 1, (reps, int(np.ceil(len(d) / block))))
             draws = [(s[:, None] + np.arange(block)).ravel()[:len(d)] for s in first]
+            draws = [i for i in draws if y[i].any()]
             for name, metric in (('AUC', roc_auc_score), ('average precision', average_precision_score)):
-                gain = [metric(y[i], p['market'][i]) - metric(y[i], p['signal'][i]) for i in draws if y[i].any()]
-                rows.append({'label': k, 'period': period, 'metric': name, 'share_before_start': y.mean(),
-                             **{n: metric(y, p[n]) for n in INPUTS},
-                             'gain_low': np.quantile(gain, .05), 'gain_high': np.quantile(gain, .95)})
+                sample = {n: np.array([metric(y[i], p[n][i]) for i in draws]) for n in INPUTS}
+                for n in INPUTS:
+                    low, high = np.quantile(sample[n] - sample['signal'], [.05, .95])
+                    rows.append({'label': k, 'period': period, 'metric': name, 'inputs': n, 'share_before_start': y.mean(),
+                                 'value': metric(y, p[n]), 'gain_low': low, 'gain_high': high})
     return pd.DataFrame(rows)
 
 
@@ -216,7 +251,7 @@ def plot_trade_off(daily, old, path):
     for ax, (k, name) in zip(axes, LABELS.items()):
         d, previous = daily[k], old.reindex(daily[k].index)
         ax.axhline(d.start.mean(), color=GREY, lw=1, ls=':')
-        for n, color in (('signal', INK2), ('market', BLUE)):
+        for n, color in (('signal', INK2), ('market', BLUE), ('har_rv', AQUA)):
             precision, recall, _ = precision_recall_curve(d.start, d[f'prob_{n}'])
             seen = recall[:-1] >= .03                           # with fewer days the share is only noise
             ax.plot(recall[:-1][seen], precision[:-1][seen], color=color, lw=1.8, label=NAMES[n])
