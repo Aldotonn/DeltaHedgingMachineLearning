@@ -37,8 +37,8 @@ WINDOW = 756                                    # trading days, about 36 months
 SIDES = {'C': 'Call', 'P': 'Put'}
 # target -> (scale used in tables and charts, unit, name)
 TARGETS = {
-    'hedge': (1e4, 'bp di S', 'errore di copertura'),
-    'iv': (100, 'punti di vol', 'variazione della IV'),
+    'hedge': (1e4, 'bp of S', 'hedging error'),
+    'iv': (100, 'vol points', 'change in IV'),
 }
 
 
@@ -109,7 +109,7 @@ def tidy(f, target):
     d['year'] = d.QUOTE_DATE.dt.year
     d['abs_delta'] = pd.cut(d.DELTA.abs(), np.arange(0.1, 0.91, 0.1).round(1))
     d['move'] = pd.cut(d.dS_n * 100, [-np.inf, -2, -1, -0.5, 0, 0.5, 1, 2, np.inf],
-                       labels=['< −2', '−2 a −1', '−1 a −0.5', '−0.5 a 0', '0 a 0.5', '0.5 a 1', '1 a 2', '> 2'])
+                       labels=['< −2', '−2 to −1', '−1 to −0.5', '−0.5 to 0', '0 to 0.5', '0.5 to 1', '1 to 2', '> 2'])
     return d
 
 
@@ -137,9 +137,9 @@ def grid_2x2(title, subtitle, sharey='row'):
 
 
 def plot_forecast_vs_actual(data, path):
-    fig, axes = grid_2x2('Previsione e realtà',
-                         'Ogni punto è la media di 1/20 delle osservazioni, ordinate per previsione. '
-                         'Sulla diagonale la previsione è giusta in media; la banda contiene metà dei casi.',
+    fig, axes = grid_2x2('Forecast vs realised',
+                         'Each dot averages 1/20 of the observations, sorted by forecast. '
+                         'On the diagonal the forecast is right on average; the band holds half of the cases.',
                          sharey=False)
     for row, (target, (_, unit, _)) in zip(axes, TARGETS.items()):
         for ax, cp in zip(row, SIDES):
@@ -147,22 +147,22 @@ def plot_forecast_vs_actual(data, path):
             g = d.groupby(pd.qcut(d.pred, 20))
             x, y = g.pred.mean(), g.y.mean()
             ax.fill_between(x, g.y.quantile(.25), g.y.quantile(.75), color=BLUE, alpha=.13, lw=0,
-                            label='Metà centrale dei valori reali')
-            ax.plot(x, x, color=INK2, lw=1.5, ls=(0, (6, 4)), label='Previsione perfetta')
-            ax.plot(x, y, 'o', color=BLUE, ms=8, mec='white', mew=1.5, label='Media reale')
-            ax.set(xlabel=f'Previsto ({unit})', ylabel=f'Reale ({unit})')
+                            label='Middle half of realised values')
+            ax.plot(x, x, color=INK2, lw=1.5, ls=(0, (6, 4)), label='Perfect forecast')
+            ax.plot(x, y, 'o', color=BLUE, ms=8, mec='white', mew=1.5, label='Realised mean')
+            ax.set(xlabel=f'Forecast ({unit})', ylabel=f'Realised ({unit})')
     axes[0, 0].legend(loc='upper left')
     save(fig, path)
 
 
 def plot_error_over_time(data, path):
-    fig, axes = grid_2x2('Errore mese per mese',
-                         'RMSE mensile delle previsioni a un giorno. Dove la linea blu sta sotto la grigia, il modello aiuta.')
+    fig, axes = grid_2x2('Error month by month',
+                         'Monthly RMSE of the one-day forecasts. Where the blue line is below the grey one, the model helps.')
     for row, (target, (_, unit, _)) in zip(axes, TARGETS.items()):
         for ax, cp in zip(row, SIDES):
             d = data[target][data[target].cp == cp]
             m = np.sqrt((d[['y', 'err']]**2).groupby(d.month).mean())
-            ax.plot(m.index, m.y, color=GREY, lw=2, label='Senza modello (previsione = 0)')
+            ax.plot(m.index, m.y, color=GREY, lw=2, label='No model (forecast = 0)')
             ax.plot(m.index, m.err, color=BLUE, lw=2, label='Hull-White')
         row[0].set_ylim(bottom=0)               # after both sides are drawn: the y axis is shared
         row[0].set_ylabel(f'RMSE ({unit})')
@@ -171,14 +171,14 @@ def plot_error_over_time(data, path):
 
 
 def plot_error_by_group(data, group, xlabel, title, path):
-    fig, axes = grid_2x2(title, 'RMSE delle previsioni a un giorno. '
-                         'Sopra le barre: riduzione dell\'errore quadratico rispetto a non usare il modello (Gain).')
+    fig, axes = grid_2x2(title, 'RMSE of the one-day forecasts. '
+                         'Above the bars: cut in squared error compared with using no model (Gain).')
     for row, (target, (_, unit, _)) in zip(axes, TARGETS.items()):
         for ax, cp in zip(row, SIDES):
             d = data[target][data[target].cp == cp]
             s = d.groupby(group, observed=True)[['y', 'err']].apply(error_stats)
             x = np.arange(len(s))
-            ax.bar(x - .2, s.rmse_no_model, .36, color='#c4c4c4', label='Senza modello (previsione = 0)')
+            ax.bar(x - .2, s.rmse_no_model, .36, color='#c4c4c4', label='No model (forecast = 0)')
             ax.bar(x + .2, s.rmse, .36, color=BLUE, label='Hull-White')
             for i, r in enumerate(s.itertuples()):
                 ax.text(i, max(r.rmse, r.rmse_no_model), f'{r.gain:+.0%}'.replace('-0%', '0%').replace('+0%', '0%').replace('-', '−'),
@@ -198,8 +198,8 @@ def plot_error_by_group(data, group, xlabel, title, path):
 def plot_coefficients(coefs, path):
     fig, axes = plt.subplots(3, 1, figsize=(12, 8.2), sharex=True, layout='constrained')
     fig.get_layout_engine().set(rect=(0, 0, 1, 0.91), h_pad=0.1)
-    fig.text(0.012, 0.968, 'Come cambiano a, b, c quando la finestra avanza', fontsize=14, fontweight='bold')
-    fig.text(0.012, 0.938, 'Coefficienti ristimati ogni giorno (regressione sull\'errore di copertura, eq. 6).',
+    fig.text(0.012, 0.968, 'How a, b, c change as the window moves forward', fontsize=14, fontweight='bold')
+    fig.text(0.012, 0.938, 'Coefficients re-estimated every day (regression on the hedging error, eq. 6).',
              fontsize=10, color=INK2)
     c = coefs[coefs.target == 'hedge']
     for ax, k in zip(axes, 'abc'):
@@ -253,13 +253,13 @@ def main():
     pd.concat(groups).to_csv(args.out / 'error_by_group.csv', index=False)
     coefs.to_csv(args.out / 'coefficients_daily.csv', index=False)
 
-    plot_forecast_vs_actual(data, args.out / '1_previsione_vs_reale.png')
-    plot_error_over_time(data, args.out / '2_errore_nel_tempo.png')
-    plot_error_by_group(data, 'abs_delta', '|Delta| dell\'opzione', 'Errore per delta',
-                        args.out / '3_errore_per_delta.png')
-    plot_error_by_group(data, 'move', 'Movimento di SPY da t a t+1 (%)', 'Errore per movimento del sottostante',
-                        args.out / '4_errore_per_movimento.png')
-    plot_coefficients(coefs, args.out / '5_coefficienti.png')
+    plot_forecast_vs_actual(data, args.out / '1_forecast_vs_realised.png')
+    plot_error_over_time(data, args.out / '2_error_over_time.png')
+    plot_error_by_group(data, 'abs_delta', 'Option |delta|', 'Error by delta',
+                        args.out / '3_error_by_delta.png')
+    plot_error_by_group(data, 'move', 'SPY move from t to t+1 (%)', 'Error by move of the underlying',
+                        args.out / '4_error_by_move.png')
+    plot_coefficients(coefs, args.out / '5_coefficients.png')
 
     kind = 'expanding' if args.expanding else 'rolling'
     print(f'{kind} window, {args.window} days; {len(f):,} forecasts on {f.QUOTE_DATE.nunique():,} days, '
