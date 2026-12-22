@@ -1,0 +1,33 @@
+label,gate,days,n_days,mean_rho,share_above_30
+vov,simple,all days,1752,0.2170,0.2369
+vov,simple,"calm, no start within 5 days",1290,0.0138,0.0140
+vov,simple,"calm, 1 to 5 days before a start",84,0.1373,0.2262
+vov,simple,turbulent,378,0.9283,1.0000
+vov,next_day,all days,1752,0.2142,0.2169
+vov,next_day,"calm, no start within 5 days",1290,0.0074,0.0023
+vov,next_day,"calm, 1 to 5 days before a start",84,0.0972,0.1190
+vov,next_day,turbulent,378,0.9457,0.9709
+vov,alarm,all days,1752,0.2543,0.2397
+vov,alarm,"calm, no start within 5 days",1290,0.0517,0.0178
+vov,alarm,"calm, 1 to 5 days before a start",84,0.2552,0.3571
+vov,alarm,turbulent,378,0.9457,0.9709
+vov,switch,all days,1752,0.2460,0.2460
+vov,switch,"calm, no start within 5 days",1290,0.0178,0.0178
+vov,switch,"calm, 1 to 5 days before a start",84,0.3571,0.3571
+vov,switch,turbulent,378,1.0000,1.0000
+vix,simple,all days,1752,0.1789,0.1924
+vix,simple,"calm, no start within 5 days",1307,0.0181,0.0077
+vix,simple,"calm, 1 to 5 days before a start",135,0.1284,0.1259
+vix,simple,turbulent,310,0.8786,1.0000
+vix,next_day,all days,1752,0.1838,0.2043
+vix,next_day,"calm, no start within 5 days",1307,0.0241,0.0214
+vix,next_day,"calm, 1 to 5 days before a start",135,0.1450,0.1704
+vix,next_day,turbulent,310,0.8739,0.9903
+vix,alarm,all days,1752,0.2368,0.2517
+vix,alarm,"calm, no start within 5 days",1307,0.0828,0.0581
+vix,alarm,"calm, 1 to 5 days before a start",135,0.2644,0.4296
+vix,alarm,turbulent,310,0.8739,0.9903
+vix,switch,all days,1752,0.2534,0.2534
+vix,switch,"calm, no start within 5 days",1307,0.0581,0.0581
+vix,switch,"calm, 1 to 5 days before a start",135,0.4296,0.4296
+vix,switch,turbulent,310,1.0000,1.0000
