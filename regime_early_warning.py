@@ -147,42 +147,53 @@ def start_within(on, horizon=HORIZON):
 
 
 # ---------------------------------------------------------------- rolling window
+def fit_alarm(table, k, month, inputs=INPUTS):
+    """Fit the 5-day alarm on the 36 months before `month`, once per input set.
+
+    Returns (train, test, coefficients). Both periods keep all their days, with the columns `calm`
+    (at t0) and `prob_{inputs}`; the probability only has a meaning on calm days."""
+    train = table[(table.YM >= month - TRAIN_MONTHS) & (table.YM < month)].dropna(subset=MARKET)
+    limit = train[f'signal_{k}'].quantile(PERCENTILE)           # threshold of the window, as in regime_classifier
+    on = (train[f'signal_{k}'] > limit).astype(float)
+    y = start_within(on)                                        # missing for the last 5 days: they are dropped
+    test = table[table.YM == month]
+    window, periods = train, []
+    test_limit = test[f'carried_{k}'] / np.exp(test[f'gap_{k}'])
+    for d, threshold, calm in ((train, limit, on == 0), (test, test_limit, test[f'today_{k}'] == 0)):
+        own = har_forecast(k, window, d)
+        periods.append(d.assign(GAP=np.log(d[f'carried_{k}'] / threshold), HAR_RV=har_forecast('rv', window, d),
+                                HAR_OWN=(own if k == 'vix' else np.log(own)) - np.log(threshold), calm=calm))
+    train, test = periods
+    learn = (on == 0) & y.notna()
+    coefs = []
+    for name, cols in inputs.items():
+        centre, scale = train.loc[learn, cols].median(), train.loc[learn, cols].std()
+        scale = scale.where(scale > 1e-12, 1)           # pure time terms of the signature are constant
+        Z, Z_test = (((d[cols] - centre) / scale).clip(-5, 5) for d in (train, test))
+        use = learn & Z.notna().all(axis=1)             # the longer averages and paths miss the first days of 2010
+        fit = LogisticRegression(C=PENALTY_C, max_iter=1000).fit(Z[use], y[use])
+        for d, z in ((train, Z), (test, Z_test)):
+            complete = z.notna().all(axis=1)
+            d.loc[complete, f'prob_{name}'] = fit.predict_proba(z[complete])[:, 1]
+        coefs.append({'test_month': str(month), 'label': k, 'inputs': name, 'n_train': int(learn.sum()),
+                      'positive_days': int(y[learn].sum()),
+                      **{c: b for c, b in zip(cols, fit.coef_[0]) if c not in (*SIG_RAW, *SIG_LOG)}})
+    return train, test, coefs
+
+
 def walk_forward(args):
     """Probability of a start within the horizon, for every test day that is calm at t0."""
     table, k = args
-    rule = table[f'today_{k}'].dropna()
-    outcome = start_within(rule)
+    outcome = start_within(table[f'today_{k}'].dropna())
     out, coefs = [], []
     for month in test_months(table):
-        train = table[(table.YM >= month - TRAIN_MONTHS) & (table.YM < month)].dropna(subset=MARKET)
-        limit = train[f'signal_{k}'].quantile(PERCENTILE)       # threshold of the window, as in regime_classifier
-        on = (train[f'signal_{k}'] > limit).astype(float)
-        y = start_within(on)                                    # missing for the last 5 days: they are dropped
-        test = table[(table.YM == month) & (table[f'today_{k}'] == 0)]
-        if test.empty:
-            continue
-        window, periods = train, []
-        test_limit = test[f'carried_{k}'] / np.exp(test[f'gap_{k}'])
-        for d, threshold in ((train, limit), (test, test_limit)):
-            own = har_forecast(k, window, d)
-            periods.append(d.assign(GAP=np.log(d[f'carried_{k}'] / threshold), HAR_RV=har_forecast('rv', window, d),
-                                    HAR_OWN=(own if k == 'vix' else np.log(own)) - np.log(threshold)))
-        train, test = periods
-        train = train[(on == 0) & y.notna()]
-        y = y[train.index]
-        res = pd.DataFrame({'start': outcome.reindex(test.index)})
-        for name, cols in INPUTS.items():
-            centre, scale = train[cols].median(), train[cols].std()
-            scale = scale.where(scale > 1e-12, 1)       # pure time terms of the signature are constant
-            Z, Z_test = (((d[cols] - centre) / scale).clip(-5, 5) for d in (train, test))
-            use = Z.notna().all(axis=1)                 # the longer averages and paths miss the first days of 2010
-            fit = LogisticRegression(C=PENALTY_C, max_iter=1000).fit(Z[use], y[use])
-            res[f'prob_{name}'] = fit.predict_proba(Z_test)[:, 1]
-            coefs.append({'test_month': str(month), 'label': k, 'inputs': name, 'n_train': len(y),
-                          'positive_days': int(y.sum()),
-                          **{c: b for c, b in zip(cols, fit.coef_[0]) if c not in (*SIG_RAW, *SIG_LOG)}})
-        out.append(res)
-    return pd.concat(out).dropna(subset=['start']), pd.DataFrame(coefs)
+        _, test, rows = fit_alarm(table, k, month)
+        test = test[test.calm].filter(like='prob_')
+        if len(test):
+            out.append(test.assign(start=outcome.reindex(test.index)))
+            coefs += rows
+    out = pd.concat(out).dropna(subset=['start'])
+    return out[['start', *(f'prob_{name}' for name in INPUTS)]], pd.DataFrame(coefs)
 
 
 # ---------------------------------------------------------------- evaluation
