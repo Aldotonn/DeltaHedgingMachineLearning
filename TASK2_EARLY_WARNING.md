@@ -57,6 +57,27 @@ HAR (Corsi, 2009) forecasts volatility with a linear regression on the volatilit
 - **For the VIX regime** HAR on the VIX is about as good as the VIX alone: the 5 and 22-day averages add nothing.
 - **Limit of this test:** HAR is designed for intraday realised volatility. We only have daily returns, which are noisier, so a HAR on intraday data could do better.
 
+## Path signatures
+
+Lyu and Lee (2026) describe the last 50 days of SPY as a path with three coordinates: time, cumulative return and cumulative absolute return. The signature summarises the shape of this path, for example whether the falls came before or after the large moves. We add it to the alarm in its two forms: raw (39 terms) and logarithmic (14 terms), both up to level 3 and computed only with days up to t0.
+
+| Probability above 30% | Vol-of-vol: warnings | Right | Starts (of 21) | AUC | VIX: warnings | Right | Starts (of 42) | AUC |
+|---|---|---|---|---|---|---|---|---|
+| Best without signatures | 53 | 57% | 14 | 0.90 | 134 | 43% | 37 | 0.86 |
+| Signal + log-signature | 40 | 60% | 10 | 0.86 | 144 | 33% | 29 | 0.82 |
+| Signal + raw signature | 44 | 50% | 10 | 0.84 | 158 | 30% | 27 | 0.81 |
+| Signal + market inputs + log-signature | 55 | 67% | 12 | 0.90 | 161 | 30% | 30 | 0.82 |
+| Signal + market inputs + raw signature | 61 | 52% | 12 | 0.86 | 198 | 27% | 29 | 0.81 |
+
+"Best without signatures" is signal and market inputs for vol-of-vol, signal only for the VIX.
+
+- **Vol-of-vol: promising, not proven.** With the same 53 warnings, 68% are right with the log-signature against 57% without. It also holds on 2017-2019 at the 30% cut (53% against 42%). But two starts fewer are announced, the AUC is the same, and the gain in average precision is within chance (90% interval −0.01 to 0.15).
+- **VIX: worse.** With the same 134 warnings, 30% to 35% are right against 43%.
+- **Raw signatures do not help:** 39 more inputs are too many for windows with about 40 positive days.
+- We tried four versions with signatures, so the best one looks a little better than it is. We keep the model without signatures as the main one.
+- The paper forecasts the regime of the next 21 days, a different question, and it also finds that signatures do not clearly help to see a change earlier.
+- Our signatures match those of the `iisignature` library used in the paper (difference below 1e-15).
+
 ## What still cannot be seen
 
 Some shocks come out of a calm market. For February 2018 the highest probability in the days before was only 16% for vol-of-vol. No cut that avoids false alarms would have announced it.
@@ -64,7 +85,7 @@ Some shocks come out of a calm market. For February 2018 the highest probability
 ## How much to trust these numbers
 
 - **Few events:** 21 starts for vol-of-vol. One or two more would move the percentages.
-- **The choices were made on the same years.** We tried 1 and 5 days, two definitions of start and four sets of inputs, then compared them. The inputs were chosen by the 2013-2016 results; the cuts of 30% and 50% are round numbers, shown side by side.
+- **The choices were made on the same years.** We tried 1 and 5 days, two definitions of start and several sets of inputs, then compared them. The inputs were chosen by the 2013-2016 results; the cuts of 30% and 50% are round numbers, shown side by side.
 - **On 2017-2019 the result is weaker:** with the 30% cut, 42% of the vol-of-vol warnings are right (18% and 32% before) and 6 starts of 7 are announced. This is the more realistic expectation.
 - The script checks that scrambling future data does not change past probabilities.
 
@@ -72,7 +93,7 @@ Some shocks come out of a calm market. For February 2018 the highest probability
 
 | Source | What we take from it |
 |---|---|
-| [Lyu and Lee (2026)](https://arxiv.org/pdf/2610.06690), volatility-regime forecasts | No classifier beats a simple HAR model, and onsets stay hard to detect. So we keep a simple model |
+| [Lyu and Lee (2026)](https://arxiv.org/pdf/2610.06690), volatility-regime forecasts | No classifier beats a simple HAR model, and onsets stay hard to detect. So we keep a simple model. We also tested their path signatures |
 | [Holopainen and Sarlin (2015)](https://arxiv.org/pdf/1501.04682), early-warning models | Predict a window before the event, and set the cut by the cost of a false alarm |
 | [BIS (2018)](https://www.bis.org/publications/evaluating-ewis-roc-curves-noise-to-signal-ratios-and-critical-thresholds), early-warning indicators | Choose the cut with the fewest false alarms among those that see at least two thirds of the events. Our 30% cut on vol-of-vol sees 14 of 21, exactly two thirds |
 | [Zhao et al. (2025)](https://kexin-deng.github.io/data/VolatilitySpikepaper.pdf), VIX spikes, a student report | Signals from derivatives work better than macro data. On spikes their best GARCH has 64% precision and 39% recall |
@@ -87,4 +108,4 @@ Some shocks come out of a calm market. For February 2018 the highest probability
 
 ## Files
 
-`1_warnings.png`, `2_trade_off.png`; `warnings.csv` (all cuts and periods), `starts.csv` (every start and the probability before it), `ranking.csv` (AUC with intervals), `weights.csv`, `daily.csv`.
+`1_warnings.png`, `2_trade_off.png`; `warnings.csv` (all cuts and periods), `starts.csv` (every start and the probability before it), `equal_warnings.csv` (same number of warnings for every model), `ranking.csv` (AUC with intervals), `weights.csv`, `daily.csv`.

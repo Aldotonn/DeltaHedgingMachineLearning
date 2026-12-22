@@ -25,6 +25,9 @@ Input sets, all known at t0
            volatility is the root mean square of daily returns and not an intraday measure.
   har_own: the same model on the quantity behind the label (daily changes of average IV for
            vol-of-vol, log VIX for the VIX), relative to the threshold.
+  sig_*  : path signatures as in Lyu and Lee (2026), added to `signal` or to `market`. The path of the
+           last 50 days has three channels: time, cumulative SPY return, cumulative absolute return.
+           Its signature up to level 3 has 39 terms (raw) or 14 in logarithmic form (log).
 The HAR regressions are fitted in the same 36-month window; the logistic regression then turns their
 forecast into a probability, so all rows of the comparison use the same cut.
 
@@ -32,10 +35,13 @@ PROTOCOL (Task 1): train on 36 months, test on the next one, 84 times. A trainin
 its 5-day window ends before the test month. Results are also split in 2013-2016, the period used to
 choose between input sets, and 2017-2019.
 
-Usage: python regime_early_warning.py [path_to_parquet] [--out DIR]
+Usage: python regime_early_warning.py [path_to_parquet] [--out DIR] [--jobs N]
 Run regime_classifier.py first: its warnings are the comparison.
 """
 import argparse
+import itertools
+import os
+from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
 
 from regime_classifier import LABELS, daily_table, header, test_months, year_axis   # sets one thread
@@ -53,9 +59,18 @@ from task1_preprocessing import TRAIN_MONTHS, filter_panel
 HERE = Path(__file__).resolve().parent
 HORIZON, PENALTY_C, CUTS = 5, 0.1, (0.5, 0.3)
 MARKET = ['TERM', 'SKEW', 'VRP', 'DVIX5', 'RET5']
-INPUTS = {'signal': ['GAP'], 'market': ['GAP', *MARKET], 'har_rv': ['HAR_RV'], 'har_own': ['HAR_OWN']}
+SIG_DAYS, SIG_LEVEL, CHANNELS = 50, 3, 3
+WORDS = [w for n in range(1, SIG_LEVEL + 1) for w in itertools.product(range(CHANNELS), repeat=n)]
+LYNDON = [w for w in WORDS if all(w < w[i:] for i in range(1, len(w)))]     # basis of the log-signature
+SIG_RAW, SIG_LOG = (['_'.join([kind, *map(str, w)]) for w in words] for kind, words in (('raw', WORDS), ('log', LYNDON)))
+INPUTS = {'signal': ['GAP'], 'market': ['GAP', *MARKET], 'har_rv': ['HAR_RV'], 'har_own': ['HAR_OWN'],
+          'sig_log': ['GAP', *SIG_LOG], 'sig_raw': ['GAP', *SIG_RAW],
+          'market_sig_log': ['GAP', *MARKET, *SIG_LOG], 'market_sig_raw': ['GAP', *MARKET, *SIG_RAW]}
 NAMES = {'signal': 'Signal only', 'market': 'Signal and market inputs', 'har_rv': 'HAR on SPY volatility',
-         'har_own': 'HAR on the signal of the label'}
+         'har_own': 'HAR on the signal of the label', 'sig_log': 'Signal and log-signature',
+         'sig_raw': 'Signal and raw signature', 'market_sig_log': 'Signal, market inputs and log-signature',
+         'market_sig_raw': 'Signal, market inputs and raw signature'}
+REFERENCE = {'vov': 'market', 'vix': 'signal'}  # best input set without signatures, for equal numbers of warnings
 HAR_DAYS = (1, 5, 22)
 LABELS = {k: LABELS[k] for k in ('vov', 'vix')}
 PERIODS = {'2013-2019': ('2013', '2019'), '2013-2016': ('2013', '2016'), '2017-2019': ('2017', '2019')}
@@ -73,6 +88,31 @@ def surface_shape(raw):
     return pd.DataFrame(fits, index=['level', 'slope', 'skew', 'curvature']).T
 
 
+def signatures(returns):
+    """Raw signature and log-signature up to level 3 of the path of the last SIG_DAYS days.
+
+    Each day adds a straight segment d to the path; the signature of a segment is (d, d*d/2, d*d*d/6)
+    and two pieces are joined with the tensor product. Day t only uses returns up to t."""
+    r = returns.to_numpy()
+    windows = np.lib.stride_tricks.sliding_window_view(r, SIG_DAYS)
+    steps = np.stack([np.full(windows.shape, 1 / SIG_DAYS), windows, np.abs(windows)], -1)
+    n = len(steps)
+    S1, S2, S3 = (np.zeros((n, *[CHANNELS] * k)) for k in (1, 2, 3))
+    for d in steps.transpose(1, 0, 2):
+        dd = np.einsum('ni,nj->nij', d, d)
+        S3 = (S3 + np.einsum('nij,nk->nijk', S2, d) + np.einsum('ni,njk->nijk', S1, dd) / 2
+              + np.einsum('nij,nk->nijk', dd, d) / 6)
+        S2 = S2 + np.einsum('ni,nj->nij', S1, d) + dd / 2
+        S1 = S1 + d
+    S11 = np.einsum('ni,nj->nij', S1, S1)
+    L2 = S2 - S11 / 2
+    L3 = (S3 - (np.einsum('ni,njk->nijk', S1, S2) + np.einsum('nij,nk->nijk', S2, S1)) / 2
+          + np.einsum('nij,nk->nijk', S11, S1) / 3)
+    raw = {name: (S1, S2, S3)[len(w) - 1][(slice(None), *w)] for name, w in zip(SIG_RAW, WORDS)}
+    log = {name: (S1, L2, L3)[len(w) - 1][(slice(None), *w)] for name, w in zip(SIG_LOG, LYNDON)}
+    return pd.DataFrame(raw | log, index=returns.index[SIG_DAYS - 1:]).reindex(returns.index)
+
+
 def warning_table(raw):
     table, shape = daily_table(raw), surface_shape(raw)
     table['TERM'], table['SKEW'] = shape.slope / shape.level, shape['skew'] / shape.level
@@ -87,7 +127,7 @@ def warning_table(raw):
         for days in HAR_DAYS:
             table[f'har_{name}_{days}'] = np.sqrt((x**2).rolling(days).mean()) if volatility else x.rolling(days).mean()
         table[f'har_{name}_next'] = table[f'har_{name}_{HORIZON}'].shift(-HORIZON)
-    return table
+    return table.join(signatures(table.SPY_LOG_RET))
 
 
 def har_forecast(name, window, days):
@@ -107,8 +147,9 @@ def start_within(on, horizon=HORIZON):
 
 
 # ---------------------------------------------------------------- rolling window
-def walk_forward(table, k):
+def walk_forward(args):
     """Probability of a start within the horizon, for every test day that is calm at t0."""
+    table, k = args
     rule = table[f'today_{k}'].dropna()
     outcome = start_within(rule)
     out, coefs = [], []
@@ -132,12 +173,14 @@ def walk_forward(table, k):
         res = pd.DataFrame({'start': outcome.reindex(test.index)})
         for name, cols in INPUTS.items():
             centre, scale = train[cols].median(), train[cols].std()
+            scale = scale.where(scale > 1e-12, 1)       # pure time terms of the signature are constant
             Z, Z_test = (((d[cols] - centre) / scale).clip(-5, 5) for d in (train, test))
-            use = Z.notna().all(axis=1)                 # the 22-day average is missing on the first two days
+            use = Z.notna().all(axis=1)                 # the longer averages and paths miss the first days of 2010
             fit = LogisticRegression(C=PENALTY_C, max_iter=1000).fit(Z[use], y[use])
             res[f'prob_{name}'] = fit.predict_proba(Z_test)[:, 1]
             coefs.append({'test_month': str(month), 'label': k, 'inputs': name, 'n_train': len(y),
-                          'positive_days': int(y.sum()), **dict(zip(cols, fit.coef_[0]))})
+                          'positive_days': int(y.sum()),
+                          **{c: b for c, b in zip(cols, fit.coef_[0]) if c not in (*SIG_RAW, *SIG_LOG)}})
         out.append(res)
     return pd.concat(out).dropna(subset=['start']), pd.DataFrame(coefs)
 
@@ -189,26 +232,50 @@ def starts_table(daily, rules):
     return pd.DataFrame(rows)
 
 
-def ranking_table(daily, block=21, reps=1000):
-    """AUC and average precision, and 90% block-bootstrap intervals of the gain over the signal alone."""
-    rng, rows = np.random.default_rng(0), []
+def equal_warnings_table(daily, warnings):
+    """Share of right warnings when every model gives as many as the reference above the lower cut."""
+    rows = []
     for k in LABELS:
-        for period, (a, b) in PERIODS.items():
-            d = daily[k].loc[a:b]
-            y, p = d.start.to_numpy(), {n: d[f'prob_{n}'].to_numpy() for n in INPUTS}
-            first = rng.integers(0, len(d) - block + 1, (reps, int(np.ceil(len(d) / block))))
-            draws = [(s[:, None] + np.arange(block)).ravel()[:len(d)] for s in first]
-            draws = [i for i in draws if y[i].any()]
-            for name, metric in (('AUC', roc_auc_score), ('average precision', average_precision_score)):
-                sample = {n: np.array([metric(y[i], p[n][i]) for i in draws]) for n in INPUTS}
-                for n in INPUTS:
-                    low, high = np.quantile(sample[n] - sample['signal'], [.05, .95])
-                    rows.append({'label': k, 'period': period, 'metric': name, 'inputs': n, 'share_before_start': y.mean(),
-                                 'value': metric(y, p[n]), 'gain_low': low, 'gain_high': high})
+        rule = f'{NAMES[REFERENCE[k]]}, probability > {CUTS[1]:.0%}'
+        n = warnings.set_index(['label', 'period', 'rule']).warnings[k, '2013-2019', rule]
+        for name in INPUTS:
+            top = daily[k].nlargest(n, f'prob_{name}')
+            rows.append({'label': k, 'inputs': name, 'warnings': n, 'right': int(top.start.sum()), 'precision': top.start.mean()})
     return pd.DataFrame(rows)
 
 
-def check_no_look_ahead(raw, table, cutoff=pd.Timestamp('2018-02-01')):
+def ranking(args, block=21, reps=1000):
+    """AUC and average precision, and 90% block-bootstrap intervals of the gain over the first two input sets."""
+    d, k, period = args
+    rng, rows = np.random.default_rng(0), []
+    y, p = d.start.to_numpy(), {n: d[f'prob_{n}'].to_numpy() for n in INPUTS}
+    first = rng.integers(0, len(d) - block + 1, (reps, int(np.ceil(len(d) / block))))
+    draws = [(s[:, None] + np.arange(block)).ravel()[:len(d)] for s in first]
+    draws = [i for i in draws if y[i].any()]
+    for name, metric in (('AUC', roc_auc_score), ('average precision', average_precision_score)):
+        sample = {n: np.array([metric(y[i], p[n][i]) for i in draws]) for n in INPUTS}
+        for n in INPUTS:
+            row = {'label': k, 'period': period, 'metric': name, 'inputs': n, 'share_before_start': y.mean(),
+                   'value': metric(y, p[n])}
+            for base in ('signal', 'market'):
+                row[f'vs_{base}_low'], row[f'vs_{base}_high'] = np.quantile(sample[n] - sample[base], [.05, .95])
+            rows.append(row)
+    return rows
+
+
+def check_signatures():
+    """Known identities: shuffle product, and a straight path has no terms beyond the first level."""
+    r = pd.Series(np.random.default_rng(0).normal(size=SIG_DAYS))
+    x = signatures(r).iloc[-1]
+    a, b = r.sum(), r.abs().sum()
+    assert np.isclose(x.raw_1, a) and np.isclose(x.raw_2, b) and np.isclose(x.raw_0, 1)
+    assert np.isclose(a * b, x.raw_1_2 + x.raw_2_1)
+    assert np.isclose(x.raw_1_2 * a, 2 * x.raw_1_1_2 + x.raw_1_2_1)
+    straight = signatures(pd.Series(np.full(SIG_DAYS, .01))).iloc[-1]
+    assert np.allclose(straight[[c for c in SIG_LOG if len(c) > 5]], 0)
+
+
+def check_no_look_ahead(raw, daily, pool, cutoff=pd.Timestamp('2018-02-01')):
     """Scramble everything unknown at the close of the cutoff: probabilities up to it must not change."""
     rng = np.random.default_rng(0)
     fake, dates = raw.copy(), pd.to_datetime(raw.QUOTE_DATE)
@@ -217,9 +284,8 @@ def check_no_look_ahead(raw, table, cutoff=pd.Timestamp('2018-02-01')):
         fake.loc[future, col] = rng.permutation(fake.loc[future, col].to_numpy())
     fake.loc[unknown, 'IV_DELTA'] = rng.normal(size=unknown.sum())
     fake = warning_table(fake)
-    for k in LABELS:
-        true, scrambled = (walk_forward(t, k)[0].loc[:cutoff].filter(like='prob_') for t in (table, fake))
-        pd.testing.assert_frame_equal(true, scrambled)
+    for k, (scrambled, _) in zip(LABELS, pool.map(walk_forward, [(fake, k) for k in LABELS])):
+        pd.testing.assert_frame_equal(*(d.loc[:cutoff].filter(like='prob_') for d in (daily[k], scrambled)))
 
 
 # ---------------------------------------------------------------- charts
@@ -271,30 +337,36 @@ def main():
     ap.add_argument('data', nargs='?', default=HERE / 'option_dataset.parquet.gzip')
     ap.add_argument('--out', type=Path, default=HERE / 'early_warning_output')
     ap.add_argument('--classifier', type=Path, default=HERE / 'classifier_output' / 'daily.csv')
+    ap.add_argument('--jobs', type=int, default=max(1, (os.cpu_count() or 2) - 1), help='parallel processes')
     args = ap.parse_args()
     args.out.mkdir(parents=True, exist_ok=True)
 
+    check_signatures()
     raw = pd.read_parquet(args.data)
     table = warning_table(raw)
-    check_no_look_ahead(raw, table)
     old = pd.read_csv(args.classifier, parse_dates=['date'], index_col='date')
     rules = {k: table[f'today_{k}'].dropna() for k in LABELS}
-    results = {k: walk_forward(table, k) for k in LABELS}
-    daily = {k: r[0] for k, r in results.items()}
-
-    warnings, ranking = warnings_table(daily, old, rules), ranking_table(daily)
-    starts = starts_table(daily, rules)
+    with ProcessPoolExecutor(args.jobs) as pool:
+        results = dict(zip(LABELS, pool.map(walk_forward, [(table, k) for k in LABELS])))
+        daily = {k: r[0] for k, r in results.items()}
+        check_no_look_ahead(raw, daily, pool)
+        jobs = [(daily[k].loc[a:b], k, period) for k in LABELS for period, (a, b) in PERIODS.items()]
+        ranks = pd.DataFrame([row for rows in pool.map(ranking, jobs) for row in rows])
+    warnings = warnings_table(daily, old, rules)
+    equal, starts = equal_warnings_table(daily, warnings), starts_table(daily, rules)
     coefs = pd.concat([r[1] for r in results.values()])
     pd.concat({k: d for k, d in daily.items()}, names=['label', 'date']).to_csv(args.out / 'daily.csv', float_format='%.5f')
     warnings.to_csv(args.out / 'warnings.csv', index=False, float_format='%.4f')
     starts.to_csv(args.out / 'starts.csv', index=False, float_format='%.3f')
-    ranking.to_csv(args.out / 'ranking.csv', index=False, float_format='%.4f')
+    equal.to_csv(args.out / 'equal_warnings.csv', index=False, float_format='%.4f')
+    ranks.to_csv(args.out / 'ranking.csv', index=False, float_format='%.4f')
     coefs.to_csv(args.out / 'weights.csv', index=False, float_format='%.4f')
     plot_warnings(daily, rules, args.out / '1_warnings.png')
     plot_trade_off(daily, old, args.out / '2_trade_off.png')
     pd.set_option('display.width', 220, 'display.max_columns', 20)
     print(warnings.round(2).to_string(index=False), '\n')
-    print(ranking.round(3).to_string(index=False), '\n')
+    print(equal.round(3).to_string(index=False), '\n')
+    print(ranks.round(3).to_string(index=False), '\n')
     print(coefs[coefs.inputs == 'market'].groupby('label')[['positive_days', *INPUTS['market']]].mean().round(2).to_string())
     print(f'Look-ahead check passed. Tables and charts saved in {args.out}')
 

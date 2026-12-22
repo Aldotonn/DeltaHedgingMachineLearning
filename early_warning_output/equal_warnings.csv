@@ -1,0 +1,17 @@
+label,inputs,warnings,right,precision
+vov,signal,53,25,0.4717
+vov,market,53,30,0.5660
+vov,har_rv,53,22,0.4151
+vov,har_own,53,26,0.4906
+vov,sig_log,53,30,0.5660
+vov,sig_raw,53,24,0.4528
+vov,market_sig_log,53,36,0.6792
+vov,market_sig_raw,53,30,0.5660
+vix,signal,134,58,0.4328
+vix,market,134,45,0.3358
+vix,har_rv,134,42,0.3134
+vix,har_own,134,56,0.4179
+vix,sig_log,134,47,0.3507
+vix,sig_raw,134,46,0.3433
+vix,market_sig_log,134,40,0.2985
+vix,market_sig_raw,134,41,0.3060
