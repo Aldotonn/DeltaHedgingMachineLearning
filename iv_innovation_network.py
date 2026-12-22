@@ -98,7 +98,7 @@ def make_panel(raw):
     p = p.sort_values(['option_id', 'QUOTE_DATE'])
     before = p.groupby('option_id', observed=True)[['y', 'TARGET_DATE']].shift(1)
     p['LAST_IV_CHANGE'] = before.y.where(before.TARGET_DATE == p.QUOTE_DATE, 0.)
-    columns = ['QUOTE_DATE', 'TARGET_DATE', 'YM', 'cp', 'DELTA', 'dS', 'y', 'base', 'vega'] + FEATURES + QUOTE_FEATURES
+    columns = ['QUOTE_DATE', 'TARGET_DATE', 'YM', 'cp', 'IV', 'DELTA', 'dS', 'y', 'base', 'vega'] + FEATURES + QUOTE_FEATURES
     return p.sort_values(['QUOTE_DATE', 'option_id'])[columns].reset_index(drop=True)
 
 

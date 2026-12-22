@@ -2,6 +2,8 @@
 
 Code: `iv_innovation_network.py` (press Run, no arguments; about 2 hours on 4 cores, 40 minutes with `--no-sensitivity`). Output in `iv_network_output/`.
 
+**Follow-up:** `TASK3_VARIANTS.md` tries 11 variants of this network. Their average does beat Hull-White by a small amount.
+
 ## Result
 
 **With the six features of Task 1, the gated network does not reliably beat Hull-White.** It lowers the squared error by 1.6% over the 84 test months, but the difference is not significant (t = 0.8). The gate does its job of protection: the same network without the gate is 6.1% worse than Hull-White.
@@ -49,7 +51,7 @@ Very little. Ridge and lasso on ζ, out of sample:
 | Ridge, six features + two quote features | 4.0% | 2.8 | 3.3% | 3.4 |
 | Lasso, six features + two quote features | 3.9% | 2.8 | 3.3% | 3.3 |
 
-The two quote features are the option's own IV change of the day before, and the distance of its IV from a smooth surface fitted to the same day. Both are known at t−1. They predict because an IV that is out of line tends to come back. This is probably noise in the quotes, not a forecast of the market.
+The two quote features are the option's own IV change of the day before, and the distance of its IV from a smooth surface fitted to the same day. Both are known at t−1. They predict mostly because the gap between call and put IV comes back after it opens. This is noise in the quotes, not a forecast of the market: see `TASK3_VARIANTS.md`, section 3.
 
 ## 2. When does the gate open?
 
