@@ -1,0 +1,7 @@
+step,removed,rows_left
+raw panel,0,922180
+DTE > 14,58381,863799
+0.05 <= |delta| <= 0.95,0,863799
+bid <= ask (no crossed quotes),442,863357
+market open (VIX available),402,862955
+vol-of-vol warm-up,1383,861572
