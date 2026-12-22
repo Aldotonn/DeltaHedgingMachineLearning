@@ -1,0 +1,9 @@
+label,predictor,precision,recall,f1,accuracy
+vix,Network,0.8702,0.8000,0.8336,0.9435
+vix,Logistic regression,0.8840,0.8355,0.8590,0.9515
+vov,Network,0.9370,0.9048,0.9206,0.9663
+vov,Logistic regression,0.9384,0.8862,0.9116,0.9629
+rv,Network,0.9148,0.9388,0.9266,0.9709
+rv,Logistic regression,0.9237,0.9534,0.9383,0.9755
+combined,Network,0.9029,0.8822,0.8924,0.9578
+combined,Logistic regression,0.9082,0.8247,0.8645,0.9486
