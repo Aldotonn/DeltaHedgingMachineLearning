@@ -1,29 +1,16 @@
-label,difference,value,low,high
-vix,AUC minus tomorrow = today,0.0652,0.0506,0.0802
-vix,AUC minus distance today,-0.0029,-0.0050,-0.0014
-vix,AUC minus logistic,-0.0010,-0.0024,0.0003
-vix,AUC on calm days minus 0.5,0.4390,0.4124,0.4611
-vix,AUC on calm days minus distance today,-0.0091,-0.0180,-0.0005
-vix,F1 minus tomorrow = today,-0.0086,-0.0291,0.0105
-vix,Brier minus tomorrow = today,-0.0069,-0.0113,-0.0031
-vov,AUC minus tomorrow = today,0.0252,0.0166,0.0361
-vov,AUC minus distance today,-0.0045,-0.0088,-0.0016
-vov,AUC minus logistic,0.0035,-0.0011,0.0103
-vov,AUC on calm days minus 0.5,0.4172,0.3597,0.4628
-vov,AUC on calm days minus distance today,-0.0212,-0.0446,-0.0024
-vov,F1 minus tomorrow = today,-0.0441,-0.0771,-0.0171
-vov,Brier minus tomorrow = today,0.0052,-0.0023,0.0146
-rv,AUC minus tomorrow = today,0.0164,0.0109,0.0226
-rv,AUC minus distance today,-0.0007,-0.0025,0.0005
-rv,AUC minus logistic,-0.0001,-0.0007,0.0003
-rv,AUC on calm days minus 0.5,0.4713,0.4489,0.4879
-rv,AUC on calm days minus distance today,0.0086,-0.0115,0.0313
-rv,F1 minus tomorrow = today,-0.0396,-0.0739,-0.0132
-rv,Brier minus tomorrow = today,0.0059,0.0008,0.0126
-combined,AUC minus tomorrow = today,0.0230,0.0149,0.0323
-combined,AUC minus distance today,-0.0046,-0.0083,-0.0015
-combined,AUC minus logistic,0.0000,-0.0016,0.0015
-combined,AUC on calm days minus 0.5,0.4389,0.4036,0.4729
-combined,AUC on calm days minus distance today,-0.0122,-0.0436,0.0158
-combined,F1 minus tomorrow = today,-0.0479,-0.0748,-0.0221
-combined,Brier minus tomorrow = today,0.0100,0.0027,0.0182
+label,quantity,value,low,high
+vov,"F1, network minus tomorrow = today",-0.0017,-0.0090,0.0050
+vov,"AUC of starts, network",0.9103,0.8472,0.9589
+vov,"AUC of starts, network minus router",-0.0042,-0.0319,0.0252
+vov,"AUC of ends, network",0.9232,0.8794,0.9610
+vov,"AUC of ends, network minus router",0.0592,0.0034,0.1109
+vix,"F1, network minus tomorrow = today",-0.0097,-0.0245,0.0037
+vix,"AUC of starts, network",0.9252,0.8963,0.9493
+vix,"AUC of starts, network minus router",-0.0174,-0.0306,-0.0053
+vix,"AUC of ends, network",0.8475,0.8036,0.8897
+vix,"AUC of ends, network minus router",-0.0061,-0.0372,0.0238
+rv,"F1, network minus tomorrow = today",0.0030,-0.0071,0.0128
+rv,"AUC of starts, network",0.9753,0.9553,0.9897
+rv,"AUC of starts, network minus router",0.0306,0.0104,0.0576
+rv,"AUC of ends, network",0.9285,0.8366,0.9907
+rv,"AUC of ends, network minus router",0.1197,0.0309,0.2160

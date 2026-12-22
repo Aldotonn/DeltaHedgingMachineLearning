@@ -1,70 +1,86 @@
-# Task 2, step 3: a network that predicts tomorrow's volatility regime
+# Task 2: predict the regime of the next day and build the router ρ
 
-Code: `regime_classifier.py` (press Run, no arguments, about 4 minutes). Output in `classifier_output/`.
-The only goal is to predict the regime. Hedging errors are not used, in training or in the evaluation.
+Code: `regime_classifier.py` (forecast, about 3 minutes), then `regime_blend.py` (blend, about 1 minute). Press Run, no arguments. Output in `classifier_output/`.
 
-## Result
+**Protocol, always the same:** train on a rolling window of 36 months, test on the next month, 84 times (January 2013 to December 2019, 1,752 days).
 
-**The network predicts the regime well, but it does so by reading how close today's signal is to the threshold.** It adds nothing beyond that distance, and a logistic regression does as well.
+## What the brief asks and what we did
 
-Main label (VIX rule), 1,752 test days, 18% turbulent:
+| Brief | Done | Where |
+|---|---|---|
+| Define regimes with vol-of-vol or VIX thresholds | Turbulent = signal above the 80th percentile of the previous 756 days | `regime_detection.py` |
+| Train a logistic regression or binary classifier | At the close of t0, predict if t1 is turbulent. Logistic regression and small network | `regime_classifier.py` |
+| Sigmoid router ρ(v; τ, s) | τ and s learned by logistic regression, in every window | `regime_classifier.py`, chart 5 |
+| Blend M_Q and M_T | (1 − ρ)·M_Q + ρ·M_T, with two Hull-White regressions | `regime_blend.py`, chart 6 |
 
-| | AUC | Precision | Recall | F1 | Brier score | Starts of turbulence caught (of 42) |
-|---|---|---|---|---|---|---|
-| Network | 0.983 | 79% | 94% | 0.86 | 0.038 | 24 |
-| Logistic regression | 0.984 | 77% | 94% | 0.85 | 0.036 | 24 |
-| Tomorrow = today | 0.918 | 86% | 86% | 0.86 | 0.045 | 0 |
-| Always calm | 0.500 | none | 0% | 0 | 0.177 | 0 |
-| Distance today (signal / threshold) | 0.986 | as tomorrow = today | | | | 24 with as many alerts |
+## 1. At t0, will t1 be turbulent?
 
-- **Against "tomorrow = today":** the F1 is the same (difference −0.01, 90% interval −0.03 to 0.01). The network finds more turbulent days and gives more false alarms. Its probabilities are better (lower Brier score, interval of the difference −0.011 to −0.003).
-- **Where it helps:** on days that are calm today, "tomorrow = today" never sees a change coming. The network raises 61 alerts on those 1,442 days and catches 24 of the 42 starts; the other 37 alerts are false. So about 4 alerts in 10 are right.
-- **The strict baseline:** ranking the days by today's VIX divided by its threshold gives an AUC of 0.986. The network is slightly below (interval −0.005 to −0.001). With 61 alerts, this simple ranking also catches 24 starts.
-- **It does not see the end of turbulence:** with the 0.5 cut it misses all 42 days on which the market returns to calm.
-
-## The label
-
-Day t is turbulent if its signal is above the 80th percentile of the previous 756 trading days, as in `regime_detection.py`. One model per label:
-
-| Label | Network AUC | Network F1 | Tomorrow = today, AUC | Tomorrow = today, F1 | Starts caught, network |
+| | | AUC | Precision | Recall | F1 |
 |---|---|---|---|---|---|
-| **VIX (main)** | 0.983 | 0.86 | 0.918 | 0.86 | 24 of 42 |
-| Vol-of-vol | 0.990 | 0.90 | 0.965 | 0.94 | 12 of 21 |
-| Realised volatility | 0.996 | 0.93 | 0.980 | 0.97 | 7 of 11 |
-| Combined (at least two of three) | 0.991 | 0.90 | 0.968 | 0.95 | 10 of 18 |
+| **Vol-of-vol regime** | Network | 0.99 | 95% | 94% | 0.94 |
+| | Logistic regression | 0.99 | 94% | 91% | 0.93 |
+| | Router ρ(v; τ, s) | 0.99 | 94% | 95% | 0.94 |
+| | Tomorrow = today | 0.96 | 94% | 94% | 0.94 |
+| **VIX regime** | Network | 0.98 | 87% | 84% | 0.86 |
+| | Logistic regression | 0.98 | 85% | 84% | 0.84 |
+| | Router ρ(v; τ, s) | 0.98 | 88% | 84% | 0.86 |
+| | Tomorrow = today | 0.92 | 87% | 87% | 0.87 |
 
-**Why the VIX is the main label.** Vol-of-vol and realised volatility are computed over 21 days, so tomorrow's value shares 20 of its 21 days with today's. Their higher AUC is mostly this overlap. The VIX has no such window, and its regime changes more often, which gives more changes to test on. On the other three labels, "tomorrow = today" has a clearly better F1 than the network.
+The forecast is good, but on all days together it is no better than "tomorrow = today" in F1, because regimes last for weeks. "Always calm" has a recall of 0. The useful question is the next one.
 
-**Is the label the same thing as an input?** Not the same, but close: the input is the VIX of day t-1, the label uses the VIX of day t, and the VIX moves slowly. This explains most of the high AUC. When the signal behind the label is removed from the inputs, the network's AUC becomes 0.93 (VIX), 0.93 (vol-of-vol), 0.97 (realised volatility) and 0.78 (combined, where all three signals are removed).
+## 2. Does it see the changes, both the start and the end?
 
-**One adaptation in training.** The rule needs three years of history, so no label exists before December 2012, while the first training window is 2010 to 2012. In training, a day is turbulent if its signal is above the 80th percentile of the 36-month training window itself. This percentile is known when the network is trained, and it is close to the threshold used in the test month. The test always uses the original rule. For 2016 to 2019, where both are possible, training on the original labels gives a similar AUC (0.981 instead of 0.983 for the VIX).
+"Tomorrow = today" misses every change by construction. Here each model gives a warning when a change is likely.
 
-## The models
+| | | Starts caught | Warnings that were right | Ends caught | Warnings that were right |
+|---|---|---|---|---|---|
+| **Vol-of-vol** (21 starts, 21 ends) | Network | 13 | 17% | 8 | 38% |
+| | Logistic regression | 16 | 10% | **17** | 31% |
+| | Router ρ(v; τ, s) | 18 | 8% | 16 | 16% |
+| **VIX** (42 starts, 42 ends) | Network | 30 | 18% | 25 | 42% |
+| | Logistic regression | 36 | 14% | **31** | 36% |
+| | Router ρ(v; τ, s) | 36 | 15% | 30 | 34% |
 
-- **Inputs, known at the close of day t-1:** SPY log return, |Δ|, Δ², DTE, VIX, vol-of-vol, realised volatility. The regime belongs to the day and not to the single option, so |Δ|, Δ² and DTE are averages over the options quoted that day.
-- **Network:** one hidden layer of 8 tanh units and a sigmoid output, averaged over 5 random starts.
-- **Logistic regression:** this is exactly the router ρ(v; τ, s) = 1 / (1 + exp(−s(v − τ))), where v is a weighted sum of the inputs. `weights.csv` has s and τ for each month.
-- **Class weights:** calm and turbulent days count the same in training. This inflates the probability of turbulence, so the code keeps two numbers: the raw output, which calls a day turbulent above 0.5, and a corrected probability, used in the charts and in the Brier score.
-- **Protocol of Task 1:** 36 training months, next month as test, 84 times. Median and standard deviation come from the training window. The script scrambles all future data and checks that weights and predictions do not change.
+- **The end is now predicted.** The first version missed all 42 ends of the VIX regime. The logistic regression now catches 31 of them, and 17 of 21 for vol-of-vol.
+- **What changed:** starts, ends, days that stay calm and days that stay turbulent have the same total weight in training. Before, only calm and turbulent days were balanced, so the model always bet on turbulence continuing.
+- **Why the end of the vol-of-vol regime can be seen:** v is computed on 21 daily changes, and at t0 we already know 20 of the 21 that enter v at t1. When a big shock is about to leave the window, v will drop. With this input the AUC on the ends rises from 0.86 (router) to 0.92 (network); 90% interval of the difference 0.00 to 0.11.
+- **The price is false alarms.** Changes are rare, so most warnings of a start are wrong (8% to 18% are right). Warnings of an end are right in about one case out of three.
+- **Network or logistic regression?** They rank the days equally well. The network gives fewer warnings, the logistic regression catches more changes.
 
-## What it learned, in simple words
+## 3. The router ρ(v; τ, s)
 
-1. **For the VIX label it looks almost only at the VIX.** One standard deviation more of VIX adds about 3.7 to the log-odds of a turbulent tomorrow, and the effect is positive in all 84 trainings.
-2. **The SPY return and DTE count almost nothing.**
-3. **|Δ| and Δ² have opposite effects that mostly cancel out.** They are nearly the same number, so their weights should not be interpreted. Without the option averages the AUC is the same or slightly higher (0.985 for the VIX).
-4. **Each label relies on its own signal:** vol-of-vol for vol-of-vol, realised volatility for realised volatility, all three for the combined label.
+A logistic regression on v alone *is* the sigmoid of the brief: its coefficient is s and −intercept / s is τ. There is nothing else to build.
 
-## Calibration
+- **τ:** the median is 0.0045 (0.45 vol points), very close to the 0.005 of the brief. In 2013 it was up to 0.006, because of the 2011 crisis.
+- **s:** the median is about 4,800 when v is a decimal number (48 per vol point).
+- **The default s = 10 of the brief's code does not work with v in decimals.** v is between 0.001 and 0.013, so ρ stays between 0.49 and 0.52 every day: the two estimators are always mixed half and half. The solution is to learn s, or to standardise v first.
+- **With more inputs:** sigmoid(s·(v − τ) + linear(x)), the form of `VolatilityRegimeRouter`, is the logistic regression on all inputs in the tables above.
+- **ρ is a probability:** when ρ(VIX) says 70%, about 70% of the days are turbulent.
 
-Near 0% and near 100% the probabilities are reliable, and most days are there. In between they are less precise: with the VIX label, days given about 30% were turbulent 47% of the time. Those groups have only 20 to 150 days each.
+## 4. The blend
+
+M_Q and M_T are two Hull-White regressions. In training each day counts 1 − ρ for M_Q and ρ for M_T. The blend works as intended: it uses M_Q on calm days and moves to M_T when ρ rises.
+
+- **With the VIX router the two estimators differ:** for at-the-money calls, IV reacts more strongly to SPY in M_T than in M_Q in 88% of the windows.
+- **With the vol-of-vol router they are almost the same on average.**
+- **Hedging error, for information only:** 8.68 bp of S for the vol-of-vol blend and 8.66 for the VIX blend, against 8.66 for one Hull-White regression. With two such similar estimators, routing changes little. The same ρ can route the networks of Task 3, where the two estimators can differ more.
+
+## Choices to know
+
+- **Training label.** The 756-day rule has no value before December 2012, but the first window is 2010 to 2012. In training the threshold is the 80th percentile of the 36-month window itself. The test uses the original rule.
+- **Inputs, all known at t0:** SPY log return, daily averages of |Δ|, Δ² and DTE, VIX, vol-of-vol, realised volatility, regime at t0, and the gap between the signal carried to t1 and the threshold of t1.
+- **The effect of "regime at t0" is negative** in chart 4. This comes from the equal weights and should not be read as a market effect.
+- **Two outputs.** The probability is used for ρ and for table 1. The raw score, with a cut at 0.5, is used for the warnings.
+- **No look-ahead:** the script scrambles everything after the first test day and checks that weights and prediction do not change.
 
 ## Limits
 
-- There are few changes of regime: 42 starts for the VIX and only 11 for realised volatility. The numbers on starts are uncertain.
-- Turbulent days are concentrated in 2014 to 2016 and 2018 to 2019. With the VIX rule, 2013 and 2017 have none.
-- One day ahead is an easy horizon, because regimes last. A longer one, such as 5 or 21 days, would be a harder and more useful test of the network.
-- The network size and penalties were fixed before looking at the results. Other choices in `sensitivity.csv` change the AUC by 0.005 at most.
+- There are only 21 starts and 21 ends for vol-of-vol, and 42 and 42 for the VIX. One or two events more would move the percentages.
+- 2013 and 2017 have almost no turbulent days, so the evidence comes from 2014 to 2016 and 2018 to 2019.
+- The definition of the regime is close to the inputs: tomorrow's signal is close to today's. This is why the AUC is so high.
+- We improved the treatment of the ends after seeing that the first version missed them on this same test period. Results on new data could be a little worse.
 
 ## Files
 
-`1_probability.png` (prediction and true regime over time), `2_roc.png`, `3_calibration.png`, `4_weights.png`; `scores.csv` (all metrics), `scores_probability_cut.csv` (cut at 50% of the corrected probability), `intervals.csv` (90% block-bootstrap intervals), `sensitivity.csv`, `weights.csv`, `daily.csv`.
+Charts: `1_probability`, `2_starts_and_ends`, `3_calibration`, `4_weights`, `5_router`, `6_blend`.
+Tables: `regime_scores.csv`, `change_scores.csv`, `intervals.csv` (90% block bootstrap), `sensitivity.csv`, `weights.csv` (also τ and s per month), `daily.csv` (ρ per day: `prob_router_vov`), `blend_errors.csv`, `blend_coefficients.csv`, `blend_daily.csv`. Realised volatility is in the tables as a third label.
