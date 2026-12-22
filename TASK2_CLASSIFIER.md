@@ -67,7 +67,7 @@ M_Q and M_T are two Hull-White regressions. In training each day counts 1 − ρ
 
 ## 5. The linked gate
 
-`regime_gate.py` (under 1 minute, output in `gate_output/`) uses the trained classifier as ρ: on calm days the probability of the 5-day alarm (`TASK2_EARLY_WARNING.md`), on turbulent days the probability that turbulence continues. Before a vol-of-vol start the average ρ is 0.26, against 0.14 for ρ(v; τ, s). The hedging error does not improve: calls 8.92 bp and puts 8.45, against 8.89 and 8.45 for one Hull-White regression. Full explanation in `latex/TASK1_TASK2_report.pdf`.
+`regime_gate.py` (under 1 minute, output in `gate_output/`) uses the trained classifier as ρ: on calm days the probability of the 5-day alarm (`TASK2_EARLY_WARNING.md`), on turbulent days the probability that turbulence continues. Before a vol-of-vol start the average ρ is 0.26, against 0.14 for ρ(v; τ, s). With the same 53 warnings, the linked gate announces 10 of the 14 new vol-of-vol phases, against 5 for ρ(v; τ, s); on the 7 relapses (turbulence stopped 1 to 4 days before) it announces 4 against 7. AUC 0.90 against 0.81, 90% interval of the gain 0.03 to 0.15. For the VIX regime there is no gain. The hedging error does not improve, but M_T is still a Hull-White regression, not a turbulent model: calls 8.92 bp and puts 8.45, against 8.89 and 8.45 for one Hull-White regression. Full explanation in `latex/TASK1_TASK2_report.pdf`.
 
 ## Choices to know
 

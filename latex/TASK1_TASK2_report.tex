@@ -4503,7 +4503,7 @@ Run \code{python task1\_preprocessing.py} from the repository root. It applies t
 \end{equation}
 $\rho=0$ means ``use only the quiet estimator'', $\rho=1$ ``use only the turbulent one''. The gate is our trained classifier: at the close of day $t_0$ it gives the probability of turbulence. The protocol is that of Task 1: 36 training months, the next month as test, 84 times (1,752 test days).
 
-\textbf{Result in short.} The gate works as a gate: it moves towards the turbulent estimator before a start more than the simple sigmoid of the brief does. \textbf{It does not reduce the hedging error}: with two Hull--White regressions as estimators, one regression alone does as well.
+\textbf{Result in short.} For the vol-of-vol regime the new gate sees a start coming better than the simple sigmoid of the brief. With the same number of warnings it announces \textbf{10 of the 14 new turbulent phases, against 5}. For the VIX regime it is no better. We judge the gate on this, because there is no dedicated turbulent model yet; the hedging error in Section \ref{sec:blend} is only a first test of the mechanism.
 
 \begin{tcolorbox}[enhanced,colback=orange!7,colframe=orange!75!black,boxrule=0.5pt,leftrule=3pt,arc=1pt,
   left=6pt,right=6pt,top=3pt,bottom=3pt,fonttitle=\small\bfseries,title={Choices that are ours in Task 2, at a glance}]
@@ -4658,7 +4658,57 @@ Linked gate, on/off & 0.02 & 0.36 & 1.00 && 0.06 & 0.43 & 1.00\\
 \end{center}
 In the five days before a start the linked gate gives the turbulent estimator about twice the weight of the simple one. The price is a slightly higher weight on calm days that stay calm. In most cases it is still far from fully open: the start is made more visible, not certain.
 
-\section{The blend and the hedging error}
+\needspace{5cm}
+\section{Which starts does the new gate see coming?}
+The two gates have different levels: the simple one is lower before a start because it only asks about tomorrow. To be fair, each gets the cut that produces \textbf{the same number of warnings} (53 days for vol-of-vol, 134 for the VIX). A start is announced if there is a warning in the 5 days before it. We separate two cases:
+\begin{itemize}
+\item \textbf{New phase:} the 5 days before the start were all calm.
+\item \textbf{Relapse:} turbulence had stopped only 1 to 4 days earlier. This is easy to see, because vol-of-vol is still close to its threshold.
+\end{itemize}
+\begin{center}
+\small
+\begin{tabular}{@{}lrrcrr@{}}
+\toprule
+& \multicolumn{2}{c}{Vol-of-vol regime} && \multicolumn{2}{c}{VIX regime}\\
+\cmidrule{2-3}\cmidrule{5-6}
+& Simple gate & Linked gate && Simple gate & Linked gate\\
+\midrule
+\textbf{New phases announced} & 5 of 14 & \textbf{10 of 14} && 14 of 19 & 14 of 19\\
+Relapses announced & 7 of 7 & 4 of 7 && 23 of 23 & 23 of 23\\
+Warnings that were right & 45\% & 57\% && 48\% & 43\%\\
+AUC (0.5 is chance, 1 is perfect) & 0.81 & 0.90 && 0.87 & 0.86\\
+\bottomrule
+\end{tabular}
+\end{center}
+For vol-of-vol the 90\% interval of the AUC gain is 0.03 to 0.15, so it is unlikely to be chance. The gain is also there on 2017--2019 alone (0.77 to 0.88).
+\begin{center}
+\begin{tikzpicture}
+\begin{groupplot}[group style={group size=2 by 1,horizontal sep=0.5cm,yticklabels at=edge left},width=0.47\linewidth,height=8.6cm,
+  xbar,/pgf/bar width=5pt,/pgf/bar shift=0pt,y dir=reverse,xmin=0,xmax=0.85,ymin=-0.7,ymax=20.7,ytick={0,...,20},
+  yticklabels={16 Oct 2013,13 Oct 2014,15 Dec 2014,22 Jan 2015*,29 Jun 2015,21 Aug 2015,14 Dec 2015,16 Dec 2015*,26 Feb 2016*,02 Mar 2016*,08 Mar 2016*,22 Jun 2016,26 Sep 2016,10 Nov 2016,05 Feb 2018,13 Apr 2018,12 Oct 2018,16 Nov 2018*,26 Nov 2018*,10 May 2019,14 Aug 2019},tick label style={font=\scriptsize},ytick style={draw=none},xmajorgrids,grid style={gray!20},
+  title style={font=\small,yshift=-4pt},label style={font=\small},xlabel={Highest $\rho$ in the 5 days before}]
+\nextgroupplot[title={Simple gate: 12 of 21}]
+\addplot[draw=none,fill=orange!85!black] coordinates {(0.362,3)(0.199,6)(0.359,7)(0.744,8)(0.744,9)(0.480,10)(0.473,11)(0.508,13)(0.577,17)(0.610,18)(0.446,19)(0.230,20)};
+\addplot[draw=none,fill=gray!55] coordinates {(0.057,0)(0.130,1)(0.149,2)(0.008,4)(0.036,5)(0.025,12)(0.001,14)(0.068,15)(0.000,16)};
+\draw[blue!60!black,dash pattern=on 4pt off 2pt,thick] (axis cs:0.197,-0.7) -- (axis cs:0.197,20.7);
+\nextgroupplot[title={Linked gate: 14 of 21}]
+\addplot[draw=none,fill=orange!85!black] coordinates {(0.302,1)(0.530,2)(0.556,5)(0.398,6)(0.398,7)(0.311,9)(0.727,11)(0.549,13)(0.307,15)(0.412,16)(0.520,17)(0.469,18)(0.611,19)(0.370,20)};
+\addplot[draw=none,fill=gray!55] coordinates {(0.145,0)(0.270,3)(0.188,4)(0.258,8)(0.120,10)(0.214,12)(0.157,14)};
+\draw[blue!60!black,dash pattern=on 4pt off 2pt,thick] (axis cs:0.302,-0.7) -- (axis cs:0.302,20.7);
+\end{groupplot}
+\end{tikzpicture}\\[-2pt]
+{\small The 21 starts of the vol-of-vol regime. Orange: announced. Grey: missed. Dashed: the cut of each gate. Star: relapse.}
+\end{center}
+\begin{itemize}
+\item \textbf{Seen only by the new gate:} October 2014, December 2014, August 2015 (fears about China), April 2018 and October 2018. In August 2015 $\rho$ rises to 0.56, while the simple gate stays at 0.04. October 2014 and April 2018 are just above the cut, so they count less; so is December 2015 for the simple gate.
+\item \textbf{Seen by neither:} October 2013, June 2015, September 2016 and February 2018.
+\item \textbf{Seen only by the simple gate:} three relapses, January 2015 and two one-day spells in February and March 2016.
+\item \textbf{The likely reason.} Vol-of-vol moves only when the shock has arrived. The slope of implied volatility in maturity and the other market inputs can move before it. For the VIX regime the alarm has no additional input, so there is nothing to gain.
+\end{itemize}
+The split between new phases and relapses was decided after seeing the results. It is not sensitive to the limit: any limit from 4 to 9 calm days gives the same two groups for vol-of-vol.
+
+\section{The blend and the hedging error}\label{sec:blend}
+This is a test of the mechanism, not of the gate: $\mathcal M_T$ is still a Hull--White regression and not a model built for turbulence.
 \begin{choice}{the two estimators}{ch:est}
 $\mathcal M_Q$ and $\mathcal M_T$ are two Hull--White regressions, separately for calls and puts:
 \begin{equation}
@@ -4698,7 +4748,7 @@ Thresholds, standardisation, classifier, gate and estimators are fitted in each 
 \needspace{6cm}
 \section{Limits of Task 2}
 \begin{limit}{Few starts}
-There are 21 starts for vol-of-vol and 42 for the VIX, and 15 of the 42 last only one or two days. One or two events more would move the percentages.
+There are 21 starts for vol-of-vol, of which 14 are new phases, and 42 for the VIX, and 15 of the 42 last only one or two days. One or two events more would move the percentages.
 \end{limit}
 \begin{limit}{Choices made looking at the same years}
 We tried several questions, inputs and models, and compared them on the same 2013--2019 data. The inputs of the alarm were chosen on 2013--2016. On 2017--2019 the result is weaker: \textbf{42\%} of the vol-of-vol warnings are right instead of 57\%, with 6 starts seen out of 7. This is the more realistic expectation for new data.
@@ -4707,12 +4757,13 @@ We tried several questions, inputs and models, and compared them on the same 201
 Almost half of the vol-of-vol warnings are wrong. In the days before February 2018 the highest probability was only 16\%: the shock came out of a calm market.
 \end{limit}
 
+\needspace{5cm}
 \section{Reproducing Task 2}
 Run in this order, without arguments:
 \begin{itemize}
 \item \code{regime\_classifier.py} (next-day classifier, simple gate);
 \item \code{regime\_early\_warning.py} (5-day alarm, HAR, signatures);
-\item \code{regime\_gate.py} (linked gate and hedging error).
+\item \code{regime\_gate.py} (linked gate, starts announced and hedging error).
 \end{itemize}
 The tables are in \code{classifier\_output/}, \code{early\_warning\_output/} and \code{gate\_output/}.
 
