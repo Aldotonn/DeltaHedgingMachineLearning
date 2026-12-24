@@ -1,0 +1,673 @@
+info,side,month,model,penalty
+ex_ante,Call,2013-01,Ridge,1.0
+ex_ante,Call,2013-01,Huber ridge,0.1
+ex_ante,Put,2013-01,Ridge,1.0
+ex_ante,Put,2013-01,Huber ridge,0.1
+ex_ante,Call,2013-02,Ridge,1.0
+ex_ante,Call,2013-02,Huber ridge,1.0
+ex_ante,Put,2013-02,Ridge,1.0
+ex_ante,Put,2013-02,Huber ridge,0.1
+ex_ante,Call,2013-03,Ridge,1.0
+ex_ante,Call,2013-03,Huber ridge,1.0
+ex_ante,Put,2013-03,Ridge,0.1
+ex_ante,Put,2013-03,Huber ridge,0.01
+ex_ante,Call,2013-04,Ridge,1.0
+ex_ante,Call,2013-04,Huber ridge,0.1
+ex_ante,Put,2013-04,Ridge,0.1
+ex_ante,Put,2013-04,Huber ridge,0.0001
+ex_ante,Call,2013-05,Ridge,1.0
+ex_ante,Call,2013-05,Huber ridge,0.1
+ex_ante,Put,2013-05,Ridge,0.1
+ex_ante,Put,2013-05,Huber ridge,0.0001
+ex_ante,Call,2013-06,Ridge,1.0
+ex_ante,Call,2013-06,Huber ridge,0.1
+ex_ante,Put,2013-06,Ridge,0.1
+ex_ante,Put,2013-06,Huber ridge,0.0001
+ex_ante,Call,2013-07,Ridge,0.0001
+ex_ante,Call,2013-07,Huber ridge,0.0001
+ex_ante,Put,2013-07,Ridge,0.0001
+ex_ante,Put,2013-07,Huber ridge,0.0001
+ex_ante,Call,2013-08,Ridge,0.0001
+ex_ante,Call,2013-08,Huber ridge,0.0001
+ex_ante,Put,2013-08,Ridge,0.0001
+ex_ante,Put,2013-08,Huber ridge,0.0001
+ex_ante,Call,2013-09,Ridge,0.0001
+ex_ante,Call,2013-09,Huber ridge,0.0001
+ex_ante,Put,2013-09,Ridge,0.0001
+ex_ante,Put,2013-09,Huber ridge,0.0001
+ex_ante,Call,2013-10,Ridge,0.01
+ex_ante,Call,2013-10,Huber ridge,0.0001
+ex_ante,Put,2013-10,Ridge,0.001
+ex_ante,Put,2013-10,Huber ridge,0.0001
+ex_ante,Call,2013-11,Ridge,0.1
+ex_ante,Call,2013-11,Huber ridge,0.01
+ex_ante,Put,2013-11,Ridge,0.01
+ex_ante,Put,2013-11,Huber ridge,0.0001
+ex_ante,Call,2013-12,Ridge,0.1
+ex_ante,Call,2013-12,Huber ridge,0.01
+ex_ante,Put,2013-12,Ridge,0.1
+ex_ante,Put,2013-12,Huber ridge,0.01
+ex_ante,Call,2014-01,Ridge,1.0
+ex_ante,Call,2014-01,Huber ridge,0.1
+ex_ante,Put,2014-01,Ridge,0.1
+ex_ante,Put,2014-01,Huber ridge,0.01
+ex_ante,Call,2014-02,Ridge,1.0
+ex_ante,Call,2014-02,Huber ridge,0.1
+ex_ante,Put,2014-02,Ridge,0.1
+ex_ante,Put,2014-02,Huber ridge,0.1
+ex_ante,Call,2014-03,Ridge,1.0
+ex_ante,Call,2014-03,Huber ridge,0.1
+ex_ante,Put,2014-03,Ridge,0.1
+ex_ante,Put,2014-03,Huber ridge,0.1
+ex_ante,Call,2014-04,Ridge,1.0
+ex_ante,Call,2014-04,Huber ridge,0.1
+ex_ante,Put,2014-04,Ridge,1.0
+ex_ante,Put,2014-04,Huber ridge,0.1
+ex_ante,Call,2014-05,Ridge,0.1
+ex_ante,Call,2014-05,Huber ridge,0.01
+ex_ante,Put,2014-05,Ridge,0.1
+ex_ante,Put,2014-05,Huber ridge,0.1
+ex_ante,Call,2014-06,Ridge,0.1
+ex_ante,Call,2014-06,Huber ridge,0.0001
+ex_ante,Put,2014-06,Ridge,0.1
+ex_ante,Put,2014-06,Huber ridge,0.1
+ex_ante,Call,2014-07,Ridge,0.1
+ex_ante,Call,2014-07,Huber ridge,0.0001
+ex_ante,Put,2014-07,Ridge,0.1
+ex_ante,Put,2014-07,Huber ridge,0.1
+ex_ante,Call,2014-08,Ridge,0.01
+ex_ante,Call,2014-08,Huber ridge,0.0001
+ex_ante,Put,2014-08,Ridge,0.1
+ex_ante,Put,2014-08,Huber ridge,0.01
+ex_ante,Call,2014-09,Ridge,0.0001
+ex_ante,Call,2014-09,Huber ridge,0.0001
+ex_ante,Put,2014-09,Ridge,0.1
+ex_ante,Put,2014-09,Huber ridge,0.01
+ex_ante,Call,2014-10,Ridge,0.0001
+ex_ante,Call,2014-10,Huber ridge,0.0001
+ex_ante,Put,2014-10,Ridge,1.0
+ex_ante,Put,2014-10,Huber ridge,0.1
+ex_ante,Call,2014-11,Ridge,0.1
+ex_ante,Call,2014-11,Huber ridge,0.1
+ex_ante,Put,2014-11,Ridge,0.1
+ex_ante,Put,2014-11,Huber ridge,0.01
+ex_ante,Call,2014-12,Ridge,1.0
+ex_ante,Call,2014-12,Huber ridge,1.0
+ex_ante,Put,2014-12,Ridge,0.1
+ex_ante,Put,2014-12,Huber ridge,0.01
+ex_ante,Call,2015-01,Ridge,0.1
+ex_ante,Call,2015-01,Huber ridge,0.1
+ex_ante,Put,2015-01,Ridge,0.1
+ex_ante,Put,2015-01,Huber ridge,0.01
+ex_ante,Call,2015-02,Ridge,0.1
+ex_ante,Call,2015-02,Huber ridge,0.1
+ex_ante,Put,2015-02,Ridge,0.1
+ex_ante,Put,2015-02,Huber ridge,0.0001
+ex_ante,Call,2015-03,Ridge,0.1
+ex_ante,Call,2015-03,Huber ridge,0.1
+ex_ante,Put,2015-03,Ridge,0.1
+ex_ante,Put,2015-03,Huber ridge,0.1
+ex_ante,Call,2015-04,Ridge,0.1
+ex_ante,Call,2015-04,Huber ridge,0.1
+ex_ante,Put,2015-04,Ridge,0.1
+ex_ante,Put,2015-04,Huber ridge,0.01
+ex_ante,Call,2015-05,Ridge,0.1
+ex_ante,Call,2015-05,Huber ridge,0.1
+ex_ante,Put,2015-05,Ridge,0.1
+ex_ante,Put,2015-05,Huber ridge,0.01
+ex_ante,Call,2015-06,Ridge,0.01
+ex_ante,Call,2015-06,Huber ridge,0.0001
+ex_ante,Put,2015-06,Ridge,0.1
+ex_ante,Put,2015-06,Huber ridge,0.1
+ex_ante,Call,2015-07,Ridge,0.01
+ex_ante,Call,2015-07,Huber ridge,0.0001
+ex_ante,Put,2015-07,Ridge,0.1
+ex_ante,Put,2015-07,Huber ridge,0.0001
+ex_ante,Call,2015-08,Ridge,0.001
+ex_ante,Call,2015-08,Huber ridge,0.0001
+ex_ante,Put,2015-08,Ridge,0.1
+ex_ante,Put,2015-08,Huber ridge,0.01
+ex_ante,Call,2015-09,Ridge,0.1
+ex_ante,Call,2015-09,Huber ridge,0.1
+ex_ante,Put,2015-09,Ridge,0.0001
+ex_ante,Put,2015-09,Huber ridge,0.0001
+ex_ante,Call,2015-10,Ridge,0.1
+ex_ante,Call,2015-10,Huber ridge,0.01
+ex_ante,Put,2015-10,Ridge,0.0001
+ex_ante,Put,2015-10,Huber ridge,0.0001
+ex_ante,Call,2015-11,Ridge,0.1
+ex_ante,Call,2015-11,Huber ridge,0.01
+ex_ante,Put,2015-11,Ridge,0.0001
+ex_ante,Put,2015-11,Huber ridge,0.0001
+ex_ante,Call,2015-12,Ridge,0.01
+ex_ante,Call,2015-12,Huber ridge,0.0001
+ex_ante,Put,2015-12,Ridge,0.0001
+ex_ante,Put,2015-12,Huber ridge,0.0001
+ex_ante,Call,2016-01,Ridge,0.1
+ex_ante,Call,2016-01,Huber ridge,0.01
+ex_ante,Put,2016-01,Ridge,0.0001
+ex_ante,Put,2016-01,Huber ridge,0.0001
+ex_ante,Call,2016-02,Ridge,0.1
+ex_ante,Call,2016-02,Huber ridge,0.01
+ex_ante,Put,2016-02,Ridge,0.0001
+ex_ante,Put,2016-02,Huber ridge,0.0001
+ex_ante,Call,2016-03,Ridge,0.1
+ex_ante,Call,2016-03,Huber ridge,0.0001
+ex_ante,Put,2016-03,Ridge,0.0001
+ex_ante,Put,2016-03,Huber ridge,0.0001
+ex_ante,Call,2016-04,Ridge,0.01
+ex_ante,Call,2016-04,Huber ridge,0.0001
+ex_ante,Put,2016-04,Ridge,0.0001
+ex_ante,Put,2016-04,Huber ridge,0.0001
+ex_ante,Call,2016-05,Ridge,0.0001
+ex_ante,Call,2016-05,Huber ridge,0.0001
+ex_ante,Put,2016-05,Ridge,1.0
+ex_ante,Put,2016-05,Huber ridge,0.1
+ex_ante,Call,2016-06,Ridge,0.0001
+ex_ante,Call,2016-06,Huber ridge,0.0001
+ex_ante,Put,2016-06,Ridge,1.0
+ex_ante,Put,2016-06,Huber ridge,0.1
+ex_ante,Call,2016-07,Ridge,0.1
+ex_ante,Call,2016-07,Huber ridge,0.1
+ex_ante,Put,2016-07,Ridge,1.0
+ex_ante,Put,2016-07,Huber ridge,1.0
+ex_ante,Call,2016-08,Ridge,0.1
+ex_ante,Call,2016-08,Huber ridge,0.1
+ex_ante,Put,2016-08,Ridge,1.0
+ex_ante,Put,2016-08,Huber ridge,1.0
+ex_ante,Call,2016-09,Ridge,0.1
+ex_ante,Call,2016-09,Huber ridge,0.1
+ex_ante,Put,2016-09,Ridge,1.0
+ex_ante,Put,2016-09,Huber ridge,1.0
+ex_ante,Call,2016-10,Ridge,0.1
+ex_ante,Call,2016-10,Huber ridge,0.001
+ex_ante,Put,2016-10,Ridge,1.0
+ex_ante,Put,2016-10,Huber ridge,0.1
+ex_ante,Call,2016-11,Ridge,0.1
+ex_ante,Call,2016-11,Huber ridge,0.01
+ex_ante,Put,2016-11,Ridge,1.0
+ex_ante,Put,2016-11,Huber ridge,0.1
+ex_ante,Call,2016-12,Ridge,0.1
+ex_ante,Call,2016-12,Huber ridge,0.1
+ex_ante,Put,2016-12,Ridge,1.0
+ex_ante,Put,2016-12,Huber ridge,0.1
+ex_ante,Call,2017-01,Ridge,0.1
+ex_ante,Call,2017-01,Huber ridge,0.1
+ex_ante,Put,2017-01,Ridge,1.0
+ex_ante,Put,2017-01,Huber ridge,1.0
+ex_ante,Call,2017-02,Ridge,1.0
+ex_ante,Call,2017-02,Huber ridge,0.1
+ex_ante,Put,2017-02,Ridge,1.0
+ex_ante,Put,2017-02,Huber ridge,0.1
+ex_ante,Call,2017-03,Ridge,1.0
+ex_ante,Call,2017-03,Huber ridge,0.1
+ex_ante,Put,2017-03,Ridge,1.0
+ex_ante,Put,2017-03,Huber ridge,0.1
+ex_ante,Call,2017-04,Ridge,1.0
+ex_ante,Call,2017-04,Huber ridge,0.1
+ex_ante,Put,2017-04,Ridge,1.0
+ex_ante,Put,2017-04,Huber ridge,0.1
+ex_ante,Call,2017-05,Ridge,1.0
+ex_ante,Call,2017-05,Huber ridge,1.0
+ex_ante,Put,2017-05,Ridge,1.0
+ex_ante,Put,2017-05,Huber ridge,1.0
+ex_ante,Call,2017-06,Ridge,1.0
+ex_ante,Call,2017-06,Huber ridge,0.1
+ex_ante,Put,2017-06,Ridge,1.0
+ex_ante,Put,2017-06,Huber ridge,1.0
+ex_ante,Call,2017-07,Ridge,1.0
+ex_ante,Call,2017-07,Huber ridge,0.1
+ex_ante,Put,2017-07,Ridge,1.0
+ex_ante,Put,2017-07,Huber ridge,1.0
+ex_ante,Call,2017-08,Ridge,1.0
+ex_ante,Call,2017-08,Huber ridge,0.1
+ex_ante,Put,2017-08,Ridge,1.0
+ex_ante,Put,2017-08,Huber ridge,0.1
+ex_ante,Call,2017-09,Ridge,0.1
+ex_ante,Call,2017-09,Huber ridge,0.01
+ex_ante,Put,2017-09,Ridge,1.0
+ex_ante,Put,2017-09,Huber ridge,1.0
+ex_ante,Call,2017-10,Ridge,1.0
+ex_ante,Call,2017-10,Huber ridge,0.1
+ex_ante,Put,2017-10,Ridge,1.0
+ex_ante,Put,2017-10,Huber ridge,0.1
+ex_ante,Call,2017-11,Ridge,1.0
+ex_ante,Call,2017-11,Huber ridge,1.0
+ex_ante,Put,2017-11,Ridge,1.0
+ex_ante,Put,2017-11,Huber ridge,1.0
+ex_ante,Call,2017-12,Ridge,1.0
+ex_ante,Call,2017-12,Huber ridge,1.0
+ex_ante,Put,2017-12,Ridge,1.0
+ex_ante,Put,2017-12,Huber ridge,1.0
+ex_ante,Call,2018-01,Ridge,0.1
+ex_ante,Call,2018-01,Huber ridge,0.1
+ex_ante,Put,2018-01,Ridge,1.0
+ex_ante,Put,2018-01,Huber ridge,1.0
+ex_ante,Call,2018-02,Ridge,1.0
+ex_ante,Call,2018-02,Huber ridge,1.0
+ex_ante,Put,2018-02,Ridge,1.0
+ex_ante,Put,2018-02,Huber ridge,1.0
+ex_ante,Call,2018-03,Ridge,1.0
+ex_ante,Call,2018-03,Huber ridge,1.0
+ex_ante,Put,2018-03,Ridge,0.0001
+ex_ante,Put,2018-03,Huber ridge,0.0001
+ex_ante,Call,2018-04,Ridge,1.0
+ex_ante,Call,2018-04,Huber ridge,0.1
+ex_ante,Put,2018-04,Ridge,0.0001
+ex_ante,Put,2018-04,Huber ridge,0.0001
+ex_ante,Call,2018-05,Ridge,1.0
+ex_ante,Call,2018-05,Huber ridge,0.1
+ex_ante,Put,2018-05,Ridge,0.01
+ex_ante,Put,2018-05,Huber ridge,0.0001
+ex_ante,Call,2018-06,Ridge,1.0
+ex_ante,Call,2018-06,Huber ridge,0.1
+ex_ante,Put,2018-06,Ridge,0.01
+ex_ante,Put,2018-06,Huber ridge,0.0001
+ex_ante,Call,2018-07,Ridge,1.0
+ex_ante,Call,2018-07,Huber ridge,0.1
+ex_ante,Put,2018-07,Ridge,0.01
+ex_ante,Put,2018-07,Huber ridge,0.0001
+ex_ante,Call,2018-08,Ridge,1.0
+ex_ante,Call,2018-08,Huber ridge,0.1
+ex_ante,Put,2018-08,Ridge,0.01
+ex_ante,Put,2018-08,Huber ridge,0.0001
+ex_ante,Call,2018-09,Ridge,0.1
+ex_ante,Call,2018-09,Huber ridge,0.0001
+ex_ante,Put,2018-09,Ridge,0.01
+ex_ante,Put,2018-09,Huber ridge,0.0001
+ex_ante,Call,2018-10,Ridge,0.1
+ex_ante,Call,2018-10,Huber ridge,0.0001
+ex_ante,Put,2018-10,Ridge,0.1
+ex_ante,Put,2018-10,Huber ridge,0.0001
+ex_ante,Call,2018-11,Ridge,0.01
+ex_ante,Call,2018-11,Huber ridge,0.0001
+ex_ante,Put,2018-11,Ridge,0.01
+ex_ante,Put,2018-11,Huber ridge,0.0001
+ex_ante,Call,2018-12,Ridge,0.0001
+ex_ante,Call,2018-12,Huber ridge,0.0001
+ex_ante,Put,2018-12,Ridge,0.01
+ex_ante,Put,2018-12,Huber ridge,0.0001
+ex_ante,Call,2019-01,Ridge,0.0001
+ex_ante,Call,2019-01,Huber ridge,0.0001
+ex_ante,Put,2019-01,Ridge,0.0001
+ex_ante,Put,2019-01,Huber ridge,0.0001
+ex_ante,Call,2019-02,Ridge,1.0
+ex_ante,Call,2019-02,Huber ridge,1.0
+ex_ante,Put,2019-02,Ridge,0.1
+ex_ante,Put,2019-02,Huber ridge,0.0001
+ex_ante,Call,2019-03,Ridge,1.0
+ex_ante,Call,2019-03,Huber ridge,1.0
+ex_ante,Put,2019-03,Ridge,0.1
+ex_ante,Put,2019-03,Huber ridge,0.0001
+ex_ante,Call,2019-04,Ridge,1.0
+ex_ante,Call,2019-04,Huber ridge,1.0
+ex_ante,Put,2019-04,Ridge,0.1
+ex_ante,Put,2019-04,Huber ridge,0.0001
+ex_ante,Call,2019-05,Ridge,1.0
+ex_ante,Call,2019-05,Huber ridge,1.0
+ex_ante,Put,2019-05,Ridge,0.1
+ex_ante,Put,2019-05,Huber ridge,0.0001
+ex_ante,Call,2019-06,Ridge,1.0
+ex_ante,Call,2019-06,Huber ridge,1.0
+ex_ante,Put,2019-06,Ridge,0.1
+ex_ante,Put,2019-06,Huber ridge,0.0001
+ex_ante,Call,2019-07,Ridge,1.0
+ex_ante,Call,2019-07,Huber ridge,0.1
+ex_ante,Put,2019-07,Ridge,1.0
+ex_ante,Put,2019-07,Huber ridge,0.0001
+ex_ante,Call,2019-08,Ridge,1.0
+ex_ante,Call,2019-08,Huber ridge,1.0
+ex_ante,Put,2019-08,Ridge,1.0
+ex_ante,Put,2019-08,Huber ridge,0.0001
+ex_ante,Call,2019-09,Ridge,0.01
+ex_ante,Call,2019-09,Huber ridge,0.0001
+ex_ante,Put,2019-09,Ridge,0.1
+ex_ante,Put,2019-09,Huber ridge,0.0001
+ex_ante,Call,2019-10,Ridge,0.001
+ex_ante,Call,2019-10,Huber ridge,0.0001
+ex_ante,Put,2019-10,Ridge,0.1
+ex_ante,Put,2019-10,Huber ridge,0.001
+ex_ante,Call,2019-11,Ridge,0.0001
+ex_ante,Call,2019-11,Huber ridge,0.0001
+ex_ante,Put,2019-11,Ridge,0.0001
+ex_ante,Put,2019-11,Huber ridge,0.0001
+ex_ante,Call,2019-12,Ridge,0.0001
+ex_ante,Call,2019-12,Huber ridge,0.0001
+ex_ante,Put,2019-12,Ridge,0.0001
+ex_ante,Put,2019-12,Huber ridge,0.0001
+conditional,Call,2013-01,Ridge,0.1
+conditional,Call,2013-01,Huber ridge,0.1
+conditional,Put,2013-01,Ridge,1.0
+conditional,Put,2013-01,Huber ridge,0.1
+conditional,Call,2013-02,Ridge,0.1
+conditional,Call,2013-02,Huber ridge,0.1
+conditional,Put,2013-02,Ridge,1.0
+conditional,Put,2013-02,Huber ridge,0.1
+conditional,Call,2013-03,Ridge,0.1
+conditional,Call,2013-03,Huber ridge,0.1
+conditional,Put,2013-03,Ridge,0.1
+conditional,Put,2013-03,Huber ridge,0.1
+conditional,Call,2013-04,Ridge,0.0001
+conditional,Call,2013-04,Huber ridge,0.1
+conditional,Put,2013-04,Ridge,0.1
+conditional,Put,2013-04,Huber ridge,0.01
+conditional,Call,2013-05,Ridge,0.0001
+conditional,Call,2013-05,Huber ridge,0.1
+conditional,Put,2013-05,Ridge,0.01
+conditional,Put,2013-05,Huber ridge,0.001
+conditional,Call,2013-06,Ridge,1.0
+conditional,Call,2013-06,Huber ridge,0.1
+conditional,Put,2013-06,Ridge,0.01
+conditional,Put,2013-06,Huber ridge,0.01
+conditional,Call,2013-07,Ridge,0.0001
+conditional,Call,2013-07,Huber ridge,0.0001
+conditional,Put,2013-07,Ridge,0.0001
+conditional,Put,2013-07,Huber ridge,0.0001
+conditional,Call,2013-08,Ridge,0.0001
+conditional,Call,2013-08,Huber ridge,0.0001
+conditional,Put,2013-08,Ridge,0.0001
+conditional,Put,2013-08,Huber ridge,0.0001
+conditional,Call,2013-09,Ridge,0.001
+conditional,Call,2013-09,Huber ridge,0.0001
+conditional,Put,2013-09,Ridge,0.0001
+conditional,Put,2013-09,Huber ridge,0.0001
+conditional,Call,2013-10,Ridge,0.1
+conditional,Call,2013-10,Huber ridge,0.0001
+conditional,Put,2013-10,Ridge,0.0001
+conditional,Put,2013-10,Huber ridge,0.0001
+conditional,Call,2013-11,Ridge,0.1
+conditional,Call,2013-11,Huber ridge,0.001
+conditional,Put,2013-11,Ridge,0.0001
+conditional,Put,2013-11,Huber ridge,0.0001
+conditional,Call,2013-12,Ridge,0.01
+conditional,Call,2013-12,Huber ridge,0.0001
+conditional,Put,2013-12,Ridge,0.1
+conditional,Put,2013-12,Huber ridge,0.01
+conditional,Call,2014-01,Ridge,0.1
+conditional,Call,2014-01,Huber ridge,0.01
+conditional,Put,2014-01,Ridge,0.1
+conditional,Put,2014-01,Huber ridge,0.001
+conditional,Call,2014-02,Ridge,0.01
+conditional,Call,2014-02,Huber ridge,0.0001
+conditional,Put,2014-02,Ridge,0.1
+conditional,Put,2014-02,Huber ridge,0.1
+conditional,Call,2014-03,Ridge,0.1
+conditional,Call,2014-03,Huber ridge,0.1
+conditional,Put,2014-03,Ridge,0.1
+conditional,Put,2014-03,Huber ridge,0.01
+conditional,Call,2014-04,Ridge,0.1
+conditional,Call,2014-04,Huber ridge,0.01
+conditional,Put,2014-04,Ridge,0.1
+conditional,Put,2014-04,Huber ridge,0.001
+conditional,Call,2014-05,Ridge,0.1
+conditional,Call,2014-05,Huber ridge,0.0001
+conditional,Put,2014-05,Ridge,0.1
+conditional,Put,2014-05,Huber ridge,0.0001
+conditional,Call,2014-06,Ridge,0.0001
+conditional,Call,2014-06,Huber ridge,0.0001
+conditional,Put,2014-06,Ridge,0.01
+conditional,Put,2014-06,Huber ridge,0.0001
+conditional,Call,2014-07,Ridge,0.0001
+conditional,Call,2014-07,Huber ridge,0.0001
+conditional,Put,2014-07,Ridge,0.01
+conditional,Put,2014-07,Huber ridge,0.0001
+conditional,Call,2014-08,Ridge,0.0001
+conditional,Call,2014-08,Huber ridge,0.0001
+conditional,Put,2014-08,Ridge,0.1
+conditional,Put,2014-08,Huber ridge,0.0001
+conditional,Call,2014-09,Ridge,0.0001
+conditional,Call,2014-09,Huber ridge,0.0001
+conditional,Put,2014-09,Ridge,0.0001
+conditional,Put,2014-09,Huber ridge,0.0001
+conditional,Call,2014-10,Ridge,0.0001
+conditional,Call,2014-10,Huber ridge,0.0001
+conditional,Put,2014-10,Ridge,0.1
+conditional,Put,2014-10,Huber ridge,0.1
+conditional,Call,2014-11,Ridge,0.1
+conditional,Call,2014-11,Huber ridge,0.0001
+conditional,Put,2014-11,Ridge,0.1
+conditional,Put,2014-11,Huber ridge,0.1
+conditional,Call,2014-12,Ridge,0.1
+conditional,Call,2014-12,Huber ridge,0.1
+conditional,Put,2014-12,Ridge,0.1
+conditional,Put,2014-12,Huber ridge,0.1
+conditional,Call,2015-01,Ridge,0.0001
+conditional,Call,2015-01,Huber ridge,0.1
+conditional,Put,2015-01,Ridge,0.1
+conditional,Put,2015-01,Huber ridge,0.1
+conditional,Call,2015-02,Ridge,0.01
+conditional,Call,2015-02,Huber ridge,0.1
+conditional,Put,2015-02,Ridge,0.1
+conditional,Put,2015-02,Huber ridge,0.01
+conditional,Call,2015-03,Ridge,0.1
+conditional,Call,2015-03,Huber ridge,0.1
+conditional,Put,2015-03,Ridge,0.1
+conditional,Put,2015-03,Huber ridge,0.1
+conditional,Call,2015-04,Ridge,0.1
+conditional,Call,2015-04,Huber ridge,0.1
+conditional,Put,2015-04,Ridge,0.1
+conditional,Put,2015-04,Huber ridge,0.1
+conditional,Call,2015-05,Ridge,0.1
+conditional,Call,2015-05,Huber ridge,0.1
+conditional,Put,2015-05,Ridge,0.1
+conditional,Put,2015-05,Huber ridge,0.1
+conditional,Call,2015-06,Ridge,0.1
+conditional,Call,2015-06,Huber ridge,0.01
+conditional,Put,2015-06,Ridge,0.1
+conditional,Put,2015-06,Huber ridge,0.1
+conditional,Call,2015-07,Ridge,0.1
+conditional,Call,2015-07,Huber ridge,0.01
+conditional,Put,2015-07,Ridge,0.1
+conditional,Put,2015-07,Huber ridge,0.01
+conditional,Call,2015-08,Ridge,0.01
+conditional,Call,2015-08,Huber ridge,0.001
+conditional,Put,2015-08,Ridge,0.0001
+conditional,Put,2015-08,Huber ridge,0.0001
+conditional,Call,2015-09,Ridge,0.1
+conditional,Call,2015-09,Huber ridge,0.01
+conditional,Put,2015-09,Ridge,0.0001
+conditional,Put,2015-09,Huber ridge,0.0001
+conditional,Call,2015-10,Ridge,0.01
+conditional,Call,2015-10,Huber ridge,0.0001
+conditional,Put,2015-10,Ridge,0.0001
+conditional,Put,2015-10,Huber ridge,0.0001
+conditional,Call,2015-11,Ridge,0.0001
+conditional,Call,2015-11,Huber ridge,0.0001
+conditional,Put,2015-11,Ridge,0.0001
+conditional,Put,2015-11,Huber ridge,0.0001
+conditional,Call,2015-12,Ridge,0.001
+conditional,Call,2015-12,Huber ridge,0.0001
+conditional,Put,2015-12,Ridge,0.0001
+conditional,Put,2015-12,Huber ridge,0.0001
+conditional,Call,2016-01,Ridge,0.01
+conditional,Call,2016-01,Huber ridge,0.0001
+conditional,Put,2016-01,Ridge,0.0001
+conditional,Put,2016-01,Huber ridge,0.0001
+conditional,Call,2016-02,Ridge,0.0001
+conditional,Call,2016-02,Huber ridge,0.0001
+conditional,Put,2016-02,Ridge,0.1
+conditional,Put,2016-02,Huber ridge,0.01
+conditional,Call,2016-03,Ridge,0.0001
+conditional,Call,2016-03,Huber ridge,0.0001
+conditional,Put,2016-03,Ridge,0.1
+conditional,Put,2016-03,Huber ridge,0.01
+conditional,Call,2016-04,Ridge,0.0001
+conditional,Call,2016-04,Huber ridge,0.0001
+conditional,Put,2016-04,Ridge,0.1
+conditional,Put,2016-04,Huber ridge,0.1
+conditional,Call,2016-05,Ridge,0.0001
+conditional,Call,2016-05,Huber ridge,0.0001
+conditional,Put,2016-05,Ridge,1.0
+conditional,Put,2016-05,Huber ridge,1.0
+conditional,Call,2016-06,Ridge,0.0001
+conditional,Call,2016-06,Huber ridge,0.0001
+conditional,Put,2016-06,Ridge,1.0
+conditional,Put,2016-06,Huber ridge,0.1
+conditional,Call,2016-07,Ridge,0.1
+conditional,Call,2016-07,Huber ridge,0.01
+conditional,Put,2016-07,Ridge,1.0
+conditional,Put,2016-07,Huber ridge,1.0
+conditional,Call,2016-08,Ridge,0.1
+conditional,Call,2016-08,Huber ridge,0.01
+conditional,Put,2016-08,Ridge,1.0
+conditional,Put,2016-08,Huber ridge,1.0
+conditional,Call,2016-09,Ridge,0.1
+conditional,Call,2016-09,Huber ridge,0.1
+conditional,Put,2016-09,Ridge,1.0
+conditional,Put,2016-09,Huber ridge,1.0
+conditional,Call,2016-10,Ridge,0.1
+conditional,Call,2016-10,Huber ridge,0.01
+conditional,Put,2016-10,Ridge,0.1
+conditional,Put,2016-10,Huber ridge,0.001
+conditional,Call,2016-11,Ridge,0.1
+conditional,Call,2016-11,Huber ridge,0.01
+conditional,Put,2016-11,Ridge,0.1
+conditional,Put,2016-11,Huber ridge,0.0001
+conditional,Call,2016-12,Ridge,0.1
+conditional,Call,2016-12,Huber ridge,0.1
+conditional,Put,2016-12,Ridge,1.0
+conditional,Put,2016-12,Huber ridge,0.1
+conditional,Call,2017-01,Ridge,1.0
+conditional,Call,2017-01,Huber ridge,0.1
+conditional,Put,2017-01,Ridge,1.0
+conditional,Put,2017-01,Huber ridge,0.1
+conditional,Call,2017-02,Ridge,1.0
+conditional,Call,2017-02,Huber ridge,0.1
+conditional,Put,2017-02,Ridge,1.0
+conditional,Put,2017-02,Huber ridge,0.1
+conditional,Call,2017-03,Ridge,1.0
+conditional,Call,2017-03,Huber ridge,0.1
+conditional,Put,2017-03,Ridge,1.0
+conditional,Put,2017-03,Huber ridge,0.1
+conditional,Call,2017-04,Ridge,1.0
+conditional,Call,2017-04,Huber ridge,0.1
+conditional,Put,2017-04,Ridge,1.0
+conditional,Put,2017-04,Huber ridge,0.1
+conditional,Call,2017-05,Ridge,1.0
+conditional,Call,2017-05,Huber ridge,1.0
+conditional,Put,2017-05,Ridge,1.0
+conditional,Put,2017-05,Huber ridge,1.0
+conditional,Call,2017-06,Ridge,1.0
+conditional,Call,2017-06,Huber ridge,1.0
+conditional,Put,2017-06,Ridge,1.0
+conditional,Put,2017-06,Huber ridge,1.0
+conditional,Call,2017-07,Ridge,1.0
+conditional,Call,2017-07,Huber ridge,1.0
+conditional,Put,2017-07,Ridge,1.0
+conditional,Put,2017-07,Huber ridge,1.0
+conditional,Call,2017-08,Ridge,1.0
+conditional,Call,2017-08,Huber ridge,0.1
+conditional,Put,2017-08,Ridge,0.1
+conditional,Put,2017-08,Huber ridge,0.01
+conditional,Call,2017-09,Ridge,0.1
+conditional,Call,2017-09,Huber ridge,0.1
+conditional,Put,2017-09,Ridge,1.0
+conditional,Put,2017-09,Huber ridge,0.1
+conditional,Call,2017-10,Ridge,1.0
+conditional,Call,2017-10,Huber ridge,0.1
+conditional,Put,2017-10,Ridge,0.1
+conditional,Put,2017-10,Huber ridge,0.1
+conditional,Call,2017-11,Ridge,1.0
+conditional,Call,2017-11,Huber ridge,0.1
+conditional,Put,2017-11,Ridge,1.0
+conditional,Put,2017-11,Huber ridge,1.0
+conditional,Call,2017-12,Ridge,1.0
+conditional,Call,2017-12,Huber ridge,1.0
+conditional,Put,2017-12,Ridge,1.0
+conditional,Put,2017-12,Huber ridge,1.0
+conditional,Call,2018-01,Ridge,0.1
+conditional,Call,2018-01,Huber ridge,0.1
+conditional,Put,2018-01,Ridge,1.0
+conditional,Put,2018-01,Huber ridge,1.0
+conditional,Call,2018-02,Ridge,1.0
+conditional,Call,2018-02,Huber ridge,1.0
+conditional,Put,2018-02,Ridge,1.0
+conditional,Put,2018-02,Huber ridge,1.0
+conditional,Call,2018-03,Ridge,1.0
+conditional,Call,2018-03,Huber ridge,1.0
+conditional,Put,2018-03,Ridge,0.0001
+conditional,Put,2018-03,Huber ridge,0.0001
+conditional,Call,2018-04,Ridge,1.0
+conditional,Call,2018-04,Huber ridge,1.0
+conditional,Put,2018-04,Ridge,0.001
+conditional,Put,2018-04,Huber ridge,0.0001
+conditional,Call,2018-05,Ridge,1.0
+conditional,Call,2018-05,Huber ridge,1.0
+conditional,Put,2018-05,Ridge,0.01
+conditional,Put,2018-05,Huber ridge,0.0001
+conditional,Call,2018-06,Ridge,1.0
+conditional,Call,2018-06,Huber ridge,0.1
+conditional,Put,2018-06,Ridge,0.01
+conditional,Put,2018-06,Huber ridge,0.0001
+conditional,Call,2018-07,Ridge,1.0
+conditional,Call,2018-07,Huber ridge,0.1
+conditional,Put,2018-07,Ridge,0.01
+conditional,Put,2018-07,Huber ridge,0.0001
+conditional,Call,2018-08,Ridge,1.0
+conditional,Call,2018-08,Huber ridge,0.1
+conditional,Put,2018-08,Ridge,0.01
+conditional,Put,2018-08,Huber ridge,0.0001
+conditional,Call,2018-09,Ridge,1.0
+conditional,Call,2018-09,Huber ridge,0.1
+conditional,Put,2018-09,Ridge,0.001
+conditional,Put,2018-09,Huber ridge,0.0001
+conditional,Call,2018-10,Ridge,0.1
+conditional,Call,2018-10,Huber ridge,0.0001
+conditional,Put,2018-10,Ridge,0.1
+conditional,Put,2018-10,Huber ridge,0.0001
+conditional,Call,2018-11,Ridge,0.01
+conditional,Call,2018-11,Huber ridge,0.0001
+conditional,Put,2018-11,Ridge,0.01
+conditional,Put,2018-11,Huber ridge,0.0001
+conditional,Call,2018-12,Ridge,0.0001
+conditional,Call,2018-12,Huber ridge,0.0001
+conditional,Put,2018-12,Ridge,0.01
+conditional,Put,2018-12,Huber ridge,0.0001
+conditional,Call,2019-01,Ridge,0.001
+conditional,Call,2019-01,Huber ridge,0.0001
+conditional,Put,2019-01,Ridge,0.0001
+conditional,Put,2019-01,Huber ridge,0.0001
+conditional,Call,2019-02,Ridge,1.0
+conditional,Call,2019-02,Huber ridge,1.0
+conditional,Put,2019-02,Ridge,0.1
+conditional,Put,2019-02,Huber ridge,0.0001
+conditional,Call,2019-03,Ridge,1.0
+conditional,Call,2019-03,Huber ridge,1.0
+conditional,Put,2019-03,Ridge,0.1
+conditional,Put,2019-03,Huber ridge,0.0001
+conditional,Call,2019-04,Ridge,1.0
+conditional,Call,2019-04,Huber ridge,1.0
+conditional,Put,2019-04,Ridge,0.1
+conditional,Put,2019-04,Huber ridge,0.0001
+conditional,Call,2019-05,Ridge,1.0
+conditional,Call,2019-05,Huber ridge,1.0
+conditional,Put,2019-05,Ridge,0.1
+conditional,Put,2019-05,Huber ridge,0.0001
+conditional,Call,2019-06,Ridge,1.0
+conditional,Call,2019-06,Huber ridge,1.0
+conditional,Put,2019-06,Ridge,0.1
+conditional,Put,2019-06,Huber ridge,0.0001
+conditional,Call,2019-07,Ridge,1.0
+conditional,Call,2019-07,Huber ridge,0.1
+conditional,Put,2019-07,Ridge,1.0
+conditional,Put,2019-07,Huber ridge,0.0001
+conditional,Call,2019-08,Ridge,1.0
+conditional,Call,2019-08,Huber ridge,1.0
+conditional,Put,2019-08,Ridge,0.1
+conditional,Put,2019-08,Huber ridge,0.0001
+conditional,Call,2019-09,Ridge,0.01
+conditional,Call,2019-09,Huber ridge,0.001
+conditional,Put,2019-09,Ridge,0.0001
+conditional,Put,2019-09,Huber ridge,0.0001
+conditional,Call,2019-10,Ridge,0.001
+conditional,Call,2019-10,Huber ridge,0.0001
+conditional,Put,2019-10,Ridge,0.01
+conditional,Put,2019-10,Huber ridge,0.001
+conditional,Call,2019-11,Ridge,0.0001
+conditional,Call,2019-11,Huber ridge,0.0001
+conditional,Put,2019-11,Ridge,0.0001
+conditional,Put,2019-11,Huber ridge,0.001
+conditional,Call,2019-12,Ridge,0.0001
+conditional,Call,2019-12,Huber ridge,0.0001
+conditional,Put,2019-12,Ridge,0.0001
+conditional,Put,2019-12,Huber ridge,0.0001
