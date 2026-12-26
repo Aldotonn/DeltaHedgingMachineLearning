@@ -1,3 +1,5 @@
 _cache/
 __pycache__/
 .venv/
+iv_network_output/predictions.parquet
+iv_variants_output/windows/
