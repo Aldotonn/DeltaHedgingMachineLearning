@@ -14,7 +14,7 @@ B. Router of the brief: rho(v; tau, s) = 1 / (1 + exp(-s (v - tau))), blending a
 
 36 months of training, next month as test, 84 times. No test data in thresholds, scaling or tuning.
 
-Usage: python regime_classifier.py [path_to_parquet] [--out DIR]
+Usage: python regime_classifier_logistic.py [path_to_parquet] [--out DIR]
 """
 import argparse
 from multiprocessing import Pool
@@ -186,7 +186,7 @@ def check_classifier(d, signal, pred, cutoff='2016-06-24'):
 def main():
     ap = argparse.ArgumentParser(description='Turbulent-day classifier and vol-of-vol router')
     ap.add_argument('data', nargs='?', default=DATA)
-    ap.add_argument('--out', type=Path, default=HERE / 'classifier_output')
+    ap.add_argument('--out', type=Path, default=HERE / 'classifier_logistic_output')
     args = ap.parse_args()
     args.out.mkdir(parents=True, exist_ok=True)
 

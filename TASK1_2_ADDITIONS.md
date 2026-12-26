@@ -7,7 +7,7 @@ These files add what the professor asked for in class or in his paper and the fi
 | `extended_features.py` | Three features and an 84-month split for them | `extended_output/` |
 | `scoring.py` | One scoring function for every table | |
 | `structural_models.py` | Ridge, smoothed and Huber versions of Hull-White | `structural_output/` |
-| `regime_classifier.py` | A trained turbulent-day classifier and the vol-of-vol-only router | `classifier_output/` |
+| `regime_classifier_logistic.py` | A trained turbulent-day classifier and the vol-of-vol-only router | `classifier_logistic_output/` |
 
 Each script runs without arguments (press Run).
 
