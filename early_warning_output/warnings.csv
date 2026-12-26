@@ -1,0 +1,109 @@
+label,period,rule,calm_days,warnings,right,precision,starts,announced,alarms,false_alarms
+vov,2013-2019,Before: logistic regression,1369,164,43,0.2622,21,16,24,12
+vov,2013-2019,Before: network,1369,78,31,0.3974,21,16,19,7
+vov,2013-2019,"Signal only, probability > 50%",1369,0,0,,21,0,0,0
+vov,2013-2019,"Signal and market inputs, probability > 50%",1369,20,13,0.6500,21,6,8,2
+vov,2013-2019,"HAR on SPY volatility, probability > 50%",1369,6,0,0.0000,21,0,1,1
+vov,2013-2019,"HAR on the signal of the label, probability > 50%",1369,4,3,0.7500,21,2,2,0
+vov,2013-2019,"Signal and log-signature, probability > 50%",1369,20,12,0.6000,21,6,5,0
+vov,2013-2019,"Signal and raw signature, probability > 50%",1369,19,10,0.5263,21,7,6,0
+vov,2013-2019,"Signal, market inputs and log-signature, probability > 50%",1369,37,26,0.7027,21,10,9,0
+vov,2013-2019,"Signal, market inputs and raw signature, probability > 50%",1369,35,22,0.6286,21,11,10,1
+vov,2013-2019,"Signal only, probability > 30%",1369,4,4,1.0000,21,1,1,0
+vov,2013-2019,"Signal and market inputs, probability > 30%",1369,53,30,0.5660,21,14,16,4
+vov,2013-2019,"HAR on SPY volatility, probability > 30%",1369,19,9,0.4737,21,5,4,0
+vov,2013-2019,"HAR on the signal of the label, probability > 30%",1369,25,14,0.5600,21,9,14,6
+vov,2013-2019,"Signal and log-signature, probability > 30%",1369,40,24,0.6000,21,10,11,2
+vov,2013-2019,"Signal and raw signature, probability > 30%",1369,44,22,0.5000,21,10,10,2
+vov,2013-2019,"Signal, market inputs and log-signature, probability > 30%",1369,55,37,0.6727,21,12,13,2
+vov,2013-2019,"Signal, market inputs and raw signature, probability > 30%",1369,61,32,0.5246,21,12,15,5
+vov,2013-2016,Before: logistic regression,770,114,34,0.2982,14,11,16,8
+vov,2013-2016,Before: network,770,53,23,0.4340,14,11,11,3
+vov,2013-2016,"Signal only, probability > 50%",770,0,0,,14,0,0,0
+vov,2013-2016,"Signal and market inputs, probability > 50%",770,11,9,0.8182,14,4,4,0
+vov,2013-2016,"HAR on SPY volatility, probability > 50%",770,0,0,,14,0,0,0
+vov,2013-2016,"HAR on the signal of the label, probability > 50%",770,3,2,0.6667,14,1,1,0
+vov,2013-2016,"Signal and log-signature, probability > 50%",770,6,6,1.0000,14,3,2,0
+vov,2013-2016,"Signal and raw signature, probability > 50%",770,6,6,1.0000,14,4,3,0
+vov,2013-2016,"Signal, market inputs and log-signature, probability > 50%",770,18,16,0.8889,14,6,5,0
+vov,2013-2016,"Signal, market inputs and raw signature, probability > 50%",770,18,16,0.8889,14,7,6,0
+vov,2013-2016,"Signal only, probability > 30%",770,4,4,1.0000,14,1,1,0
+vov,2013-2016,"Signal and market inputs, probability > 30%",770,27,19,0.7037,14,8,9,2
+vov,2013-2016,"HAR on SPY volatility, probability > 30%",770,1,1,1.0000,14,2,1,0
+vov,2013-2016,"HAR on the signal of the label, probability > 30%",770,14,8,0.5714,14,6,7,2
+vov,2013-2016,"Signal and log-signature, probability > 30%",770,17,13,0.7647,14,7,8,2
+vov,2013-2016,"Signal and raw signature, probability > 30%",770,21,12,0.5714,14,6,7,2
+vov,2013-2016,"Signal, market inputs and log-signature, probability > 30%",770,23,20,0.8696,14,7,6,0
+vov,2013-2016,"Signal, market inputs and raw signature, probability > 30%",770,31,21,0.6774,14,7,7,1
+vov,2017-2019,Before: logistic regression,599,50,9,0.1800,7,5,8,4
+vov,2017-2019,Before: network,599,25,8,0.3200,7,5,8,4
+vov,2017-2019,"Signal only, probability > 50%",599,0,0,,7,0,0,0
+vov,2017-2019,"Signal and market inputs, probability > 50%",599,9,4,0.4444,7,2,4,2
+vov,2017-2019,"HAR on SPY volatility, probability > 50%",599,6,0,0.0000,7,0,1,1
+vov,2017-2019,"HAR on the signal of the label, probability > 50%",599,1,1,1.0000,7,1,1,0
+vov,2017-2019,"Signal and log-signature, probability > 50%",599,14,6,0.4286,7,3,3,0
+vov,2017-2019,"Signal and raw signature, probability > 50%",599,13,4,0.3077,7,3,3,0
+vov,2017-2019,"Signal, market inputs and log-signature, probability > 50%",599,19,10,0.5263,7,4,4,0
+vov,2017-2019,"Signal, market inputs and raw signature, probability > 50%",599,17,6,0.3529,7,4,4,1
+vov,2017-2019,"Signal only, probability > 30%",599,0,0,,7,0,0,0
+vov,2017-2019,"Signal and market inputs, probability > 30%",599,26,11,0.4231,7,6,8,3
+vov,2017-2019,"HAR on SPY volatility, probability > 30%",599,18,8,0.4444,7,3,3,0
+vov,2017-2019,"HAR on the signal of the label, probability > 30%",599,11,6,0.5455,7,3,7,4
+vov,2017-2019,"Signal and log-signature, probability > 30%",599,23,11,0.4783,7,3,3,0
+vov,2017-2019,"Signal and raw signature, probability > 30%",599,23,10,0.4348,7,4,3,0
+vov,2017-2019,"Signal, market inputs and log-signature, probability > 30%",599,32,17,0.5312,7,5,7,2
+vov,2017-2019,"Signal, market inputs and raw signature, probability > 30%",599,30,11,0.3667,7,5,8,4
+vix,2013-2019,Before: logistic regression,1437,255,80,0.3137,42,40,48,20
+vix,2013-2019,Before: network,1437,163,63,0.3865,42,35,47,24
+vix,2013-2019,"Signal only, probability > 50%",1437,13,9,0.6923,42,11,9,2
+vix,2013-2019,"Signal and market inputs, probability > 50%",1437,31,19,0.6129,42,16,17,6
+vix,2013-2019,"HAR on SPY volatility, probability > 50%",1437,6,3,0.5000,42,5,5,2
+vix,2013-2019,"HAR on the signal of the label, probability > 50%",1437,16,10,0.6250,42,10,8,2
+vix,2013-2019,"Signal and log-signature, probability > 50%",1437,40,19,0.4750,42,11,12,5
+vix,2013-2019,"Signal and raw signature, probability > 50%",1437,51,20,0.3922,42,13,16,7
+vix,2013-2019,"Signal, market inputs and log-signature, probability > 50%",1437,69,23,0.3333,42,15,19,9
+vix,2013-2019,"Signal, market inputs and raw signature, probability > 50%",1437,70,26,0.3714,42,17,21,9
+vix,2013-2019,"Signal only, probability > 30%",1437,134,58,0.4328,42,37,44,18
+vix,2013-2019,"Signal and market inputs, probability > 30%",1437,169,55,0.3254,42,32,45,22
+vix,2013-2019,"HAR on SPY volatility, probability > 30%",1437,50,26,0.5200,42,19,21,7
+vix,2013-2019,"HAR on the signal of the label, probability > 30%",1437,139,57,0.4101,42,34,39,15
+vix,2013-2019,"Signal and log-signature, probability > 30%",1437,144,48,0.3333,42,29,36,15
+vix,2013-2019,"Signal and raw signature, probability > 30%",1437,158,47,0.2975,42,27,35,16
+vix,2013-2019,"Signal, market inputs and log-signature, probability > 30%",1437,161,48,0.2981,42,30,44,22
+vix,2013-2019,"Signal, market inputs and raw signature, probability > 30%",1437,198,53,0.2677,42,29,44,24
+vix,2013-2016,Before: logistic regression,845,123,39,0.3171,23,21,29,14
+vix,2013-2016,Before: network,845,75,27,0.3600,23,17,25,14
+vix,2013-2016,"Signal only, probability > 50%",845,11,7,0.6364,23,8,7,2
+vix,2013-2016,"Signal and market inputs, probability > 50%",845,21,14,0.6667,23,12,10,2
+vix,2013-2016,"HAR on SPY volatility, probability > 50%",845,3,0,0.0000,23,0,2,2
+vix,2013-2016,"HAR on the signal of the label, probability > 50%",845,13,8,0.6154,23,8,7,2
+vix,2013-2016,"Signal and log-signature, probability > 50%",845,19,11,0.5789,23,6,8,4
+vix,2013-2016,"Signal and raw signature, probability > 50%",845,20,8,0.4000,23,6,10,6
+vix,2013-2016,"Signal, market inputs and log-signature, probability > 50%",845,30,13,0.4333,23,9,11,5
+vix,2013-2016,"Signal, market inputs and raw signature, probability > 50%",845,28,14,0.5000,23,9,11,5
+vix,2013-2016,"Signal only, probability > 30%",845,80,35,0.4375,23,20,25,11
+vix,2013-2016,"Signal and market inputs, probability > 30%",845,93,34,0.3656,23,18,28,15
+vix,2013-2016,"HAR on SPY volatility, probability > 30%",845,36,16,0.4444,23,11,13,5
+vix,2013-2016,"HAR on the signal of the label, probability > 30%",845,81,33,0.4074,23,18,22,10
+vix,2013-2016,"Signal and log-signature, probability > 30%",845,83,28,0.3373,23,17,23,11
+vix,2013-2016,"Signal and raw signature, probability > 30%",845,88,24,0.2727,23,14,22,12
+vix,2013-2016,"Signal, market inputs and log-signature, probability > 30%",845,95,32,0.3368,23,18,28,15
+vix,2013-2016,"Signal, market inputs and raw signature, probability > 30%",845,111,28,0.2523,23,16,28,17
+vix,2017-2019,Before: logistic regression,592,132,41,0.3106,19,19,19,6
+vix,2017-2019,Before: network,592,88,36,0.4091,19,18,22,10
+vix,2017-2019,"Signal only, probability > 50%",592,2,2,1.0000,19,3,2,0
+vix,2017-2019,"Signal and market inputs, probability > 50%",592,10,5,0.5000,19,4,7,4
+vix,2017-2019,"HAR on SPY volatility, probability > 50%",592,3,3,1.0000,19,5,3,0
+vix,2017-2019,"HAR on the signal of the label, probability > 50%",592,3,2,0.6667,19,2,1,0
+vix,2017-2019,"Signal and log-signature, probability > 50%",592,21,8,0.3810,19,5,4,1
+vix,2017-2019,"Signal and raw signature, probability > 50%",592,31,12,0.3871,19,7,6,1
+vix,2017-2019,"Signal, market inputs and log-signature, probability > 50%",592,39,10,0.2564,19,6,8,4
+vix,2017-2019,"Signal, market inputs and raw signature, probability > 50%",592,42,12,0.2857,19,8,10,4
+vix,2017-2019,"Signal only, probability > 30%",592,54,23,0.4259,19,17,19,7
+vix,2017-2019,"Signal and market inputs, probability > 30%",592,76,21,0.2763,19,14,17,7
+vix,2017-2019,"HAR on SPY volatility, probability > 30%",592,14,10,0.7143,19,8,8,2
+vix,2017-2019,"HAR on the signal of the label, probability > 30%",592,58,24,0.4138,19,16,17,5
+vix,2017-2019,"Signal and log-signature, probability > 30%",592,61,20,0.3279,19,12,13,4
+vix,2017-2019,"Signal and raw signature, probability > 30%",592,70,23,0.3286,19,13,13,4
+vix,2017-2019,"Signal, market inputs and log-signature, probability > 30%",592,66,16,0.2424,19,12,16,7
+vix,2017-2019,"Signal, market inputs and raw signature, probability > 30%",592,87,25,0.2874,19,13,16,7

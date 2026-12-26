@@ -1,0 +1,121 @@
+label,side,days,n_days,model,rmse_bp,gain_vs_single_pct,t_vs_single
+vov,C,all days,1752,bs,9.2788,-8.8348,-2.0711
+vov,C,all days,1752,single,8.8942,0.0000,
+vov,C,all days,1752,simple,8.9394,-1.0175,-1.8592
+vov,C,all days,1752,next_day,8.9262,-0.7195,-1.3367
+vov,C,all days,1752,alarm,8.9154,-0.4769,-1.1323
+vov,C,all days,1752,switch,8.9193,-0.5641,-1.2292
+vov,C,"calm, no start within 5 days",1290,bs,6.7763,1.1985,0.3819
+vov,C,"calm, no start within 5 days",1290,single,6.8173,0.0000,
+vov,C,"calm, no start within 5 days",1290,simple,6.8149,0.0704,0.2260
+vov,C,"calm, no start within 5 days",1290,next_day,6.7944,0.6705,1.9028
+vov,C,"calm, no start within 5 days",1290,alarm,6.7920,0.7402,3.0554
+vov,C,"calm, no start within 5 days",1290,switch,6.8037,0.3973,0.7805
+vov,C,"calm, 1 to 5 days before a start",84,bs,15.0990,-38.4460,-3.6219
+vov,C,"calm, 1 to 5 days before a start",84,single,12.8324,0.0000,
+vov,C,"calm, 1 to 5 days before a start",84,simple,12.9670,-2.1090,-1.2408
+vov,C,"calm, 1 to 5 days before a start",84,next_day,13.0065,-2.7324,-1.2897
+vov,C,"calm, 1 to 5 days before a start",84,alarm,12.9611,-2.0160,-1.4084
+vov,C,"calm, 1 to 5 days before a start",84,switch,12.9505,-1.8492,-0.8620
+vov,C,turbulent,378,bs,12.9599,-10.3917,-1.5311
+vov,C,turbulent,378,single,12.3349,0.0000,
+vov,C,turbulent,378,simple,12.4388,-1.6929,-1.6783
+vov,C,turbulent,378,next_day,12.4230,-1.4345,-1.5440
+vov,C,turbulent,378,alarm,12.4060,-1.1564,-1.4642
+vov,C,turbulent,378,switch,12.4016,-1.0842,-1.2919
+vov,C,without the day that weighs most,1751,bs,9.1298,-11.4831,-2.6529
+vov,C,without the day that weighs most,1751,single,8.6468,0.0000,
+vov,C,without the day that weighs most,1751,simple,8.6735,-0.6173,-1.4156
+vov,C,without the day that weighs most,1751,next_day,8.6675,-0.4791,-0.9153
+vov,C,without the day that weighs most,1751,alarm,8.6583,-0.2661,-0.6707
+vov,C,without the day that weighs most,1751,switch,8.6634,-0.3840,-0.8693
+vov,P,all days,1752,bs,9.0975,-15.9834,-3.4472
+vov,P,all days,1752,single,8.4474,0.0000,
+vov,P,all days,1752,simple,8.4573,-0.2330,-0.5350
+vov,P,all days,1752,next_day,8.4491,-0.0393,-0.1024
+vov,P,all days,1752,alarm,8.4539,-0.1541,-0.3638
+vov,P,all days,1752,switch,8.4500,-0.0601,-0.1675
+vov,P,"calm, no start within 5 days",1290,bs,6.6976,-8.7836,-2.1357
+vov,P,"calm, no start within 5 days",1290,single,6.4215,0.0000,
+vov,P,"calm, no start within 5 days",1290,simple,6.4051,0.5089,0.9419
+vov,P,"calm, no start within 5 days",1290,next_day,6.4037,0.5542,1.0092
+vov,P,"calm, no start within 5 days",1290,alarm,6.4051,0.5086,0.9319
+vov,P,"calm, no start within 5 days",1290,switch,6.4124,0.2821,0.3934
+vov,P,"calm, 1 to 5 days before a start",84,bs,15.3100,-46.8121,-3.6578
+vov,P,"calm, 1 to 5 days before a start",84,single,12.6355,0.0000,
+vov,P,"calm, 1 to 5 days before a start",84,simple,12.7152,-1.2650,-1.3990
+vov,P,"calm, 1 to 5 days before a start",84,next_day,12.7089,-1.1645,-1.0785
+vov,P,"calm, 1 to 5 days before a start",84,alarm,12.7437,-1.7205,-1.8713
+vov,P,"calm, 1 to 5 days before a start",84,switch,12.6570,-0.3410,-0.2813
+vov,P,turbulent,378,bs,12.4683,-14.1868,-2.0783
+vov,P,turbulent,378,single,11.6681,0.0000,
+vov,P,turbulent,378,simple,11.7028,-0.5961,-0.8018
+vov,P,turbulent,378,next_day,11.6828,-0.2532,-0.4322
+vov,P,turbulent,378,alarm,11.6864,-0.3136,-0.4159
+vov,P,turbulent,378,switch,11.6842,-0.2774,-0.8075
+vov,P,without the day that weighs most,1751,bs,8.8367,-14.4326,-3.8249
+vov,P,without the day that weighs most,1751,single,8.2606,0.0000,
+vov,P,without the day that weighs most,1751,simple,8.2763,-0.3800,-0.8721
+vov,P,without the day that weighs most,1751,next_day,8.2695,-0.2159,-0.5849
+vov,P,without the day that weighs most,1751,alarm,8.2769,-0.3941,-1.0220
+vov,P,without the day that weighs most,1751,switch,8.2669,-0.1525,-0.4144
+vix,C,all days,1752,bs,9.2788,-8.8348,-2.0711
+vix,C,all days,1752,single,8.8942,0.0000,
+vix,C,all days,1752,simple,8.8872,0.1570,0.2272
+vix,C,all days,1752,next_day,8.8910,0.0727,0.1117
+vix,C,all days,1752,alarm,8.8823,0.2687,0.4619
+vix,C,all days,1752,switch,8.8638,0.6825,0.8250
+vix,C,"calm, no start within 5 days",1307,bs,6.5129,5.2061,1.9001
+vix,C,"calm, no start within 5 days",1307,single,6.6893,0.0000,
+vix,C,"calm, no start within 5 days",1307,simple,6.5906,2.9292,4.9724
+vix,C,"calm, no start within 5 days",1307,next_day,6.5960,2.7695,4.8393
+vix,C,"calm, no start within 5 days",1307,alarm,6.5934,2.8458,5.1341
+vix,C,"calm, no start within 5 days",1307,switch,6.5787,3.2811,4.2933
+vix,C,"calm, 1 to 5 days before a start",135,bs,11.3218,-39.8231,-3.2802
+vix,C,"calm, 1 to 5 days before a start",135,single,9.5747,0.0000,
+vix,C,"calm, 1 to 5 days before a start",135,simple,9.7106,-2.8592,-1.4375
+vix,C,"calm, 1 to 5 days before a start",135,next_day,9.6628,-1.8501,-1.2791
+vix,C,"calm, 1 to 5 days before a start",135,alarm,9.6652,-1.8999,-1.3385
+vix,C,"calm, 1 to 5 days before a start",135,switch,9.6381,-1.3284,-0.4749
+vix,C,turbulent,310,bs,14.3490,-13.5687,-1.8364
+vix,C,turbulent,310,single,13.4645,0.0000,
+vix,C,turbulent,310,simple,13.5574,-1.3846,-1.1611
+vix,C,turbulent,310,next_day,13.5735,-1.6248,-1.4438
+vix,C,turbulent,310,alarm,13.5510,-1.2887,-1.2957
+vix,C,turbulent,310,switch,13.5265,-0.9222,-0.6501
+vix,C,without the day that weighs most,1751,bs,9.1298,-11.4831,-2.6529
+vix,C,without the day that weighs most,1751,single,8.6468,0.0000,
+vix,C,without the day that weighs most,1751,simple,8.6202,0.6160,0.9686
+vix,C,without the day that weighs most,1751,next_day,8.6243,0.5200,0.8859
+vix,C,without the day that weighs most,1751,alarm,8.6165,0.7009,1.3529
+vix,C,without the day that weighs most,1751,switch,8.5968,1.1535,1.4109
+vix,P,all days,1752,bs,9.0975,-15.9834,-3.4472
+vix,P,all days,1752,single,8.4474,0.0000,
+vix,P,all days,1752,simple,8.4594,-0.2832,-0.7787
+vix,P,all days,1752,next_day,8.4523,-0.1149,-0.3256
+vix,P,all days,1752,alarm,8.4543,-0.1636,-0.4817
+vix,P,all days,1752,switch,8.4447,0.0647,0.1187
+vix,P,"calm, no start within 5 days",1307,bs,6.2168,-1.3250,-0.3779
+vix,P,"calm, no start within 5 days",1307,single,6.1760,0.0000,
+vix,P,"calm, no start within 5 days",1307,simple,6.1611,0.4821,0.8043
+vix,P,"calm, no start within 5 days",1307,next_day,6.1570,0.6125,1.0433
+vix,P,"calm, no start within 5 days",1307,alarm,6.1528,0.7482,1.2956
+vix,P,"calm, no start within 5 days",1307,switch,6.1359,1.2939,1.6621
+vix,P,"calm, 1 to 5 days before a start",135,bs,12.7020,-58.8863,-3.8615
+vix,P,"calm, 1 to 5 days before a start",135,single,10.0769,0.0000,
+vix,P,"calm, 1 to 5 days before a start",135,simple,10.1629,-1.7145,-1.8545
+vix,P,"calm, 1 to 5 days before a start",135,next_day,10.1332,-1.1201,-1.4593
+vix,P,"calm, 1 to 5 days before a start",135,alarm,10.1578,-1.6120,-2.4006
+vix,P,"calm, 1 to 5 days before a start",135,switch,10.1001,-0.4606,-0.2357
+vix,P,turbulent,310,bs,13.7561,-16.2910,-2.1360
+vix,P,turbulent,310,single,12.7562,0.0000,
+vix,P,turbulent,310,simple,12.7877,-0.4943,-0.9533
+vix,P,turbulent,310,next_day,12.7818,-0.4012,-0.7866
+vix,P,turbulent,310,alarm,12.7866,-0.4772,-0.9925
+vix,P,turbulent,310,switch,12.8009,-0.7023,-0.8766
+vix,P,without the day that weighs most,1751,bs,9.0418,-16.9537,-3.6058
+vix,P,without the day that weighs most,1751,single,8.3608,0.0000,
+vix,P,without the day that weighs most,1751,simple,8.3677,-0.1669,-0.4810
+vix,P,without the day that weighs most,1751,next_day,8.3606,0.0036,0.0107
+vix,P,without the day that weighs most,1751,alarm,8.3621,-0.0324,-0.1029
+vix,P,without the day that weighs most,1751,switch,8.3503,0.2506,0.4865
