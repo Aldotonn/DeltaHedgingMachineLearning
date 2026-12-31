@@ -1,0 +1,13 @@
+router,days,n_days,Black-Scholes,single,M_Q,M_T,blend
+"ρ(vol-of-vol; τ, s)",all days,1752,9.182,8.658,8.651,8.696,8.684
+"ρ(vol-of-vol; τ, s)",calm,1374,7.104,6.854,6.854,6.880,6.854
+"ρ(vol-of-vol; τ, s)",turbulent,378,13.661,12.630,12.611,12.694,12.704
+"ρ(VIX; τ, s)",all days,1752,9.182,8.658,8.642,8.707,8.661
+"ρ(VIX; τ, s)",calm,1442,6.575,6.612,6.549,6.699,6.565
+"ρ(VIX; τ, s)",turbulent,310,15.117,13.589,13.648,13.582,13.676
+"Network, vol-of-vol label",all days,1752,9.182,8.658,8.648,8.705,8.683
+"Network, vol-of-vol label",calm,1374,7.104,6.854,6.833,6.907,6.836
+"Network, vol-of-vol label",turbulent,378,13.661,12.630,12.639,12.675,12.729
+"Network, VIX label",all days,1752,9.182,8.658,8.651,8.728,8.680
+"Network, VIX label",calm,1442,6.575,6.612,6.513,6.738,6.534
+"Network, VIX label",turbulent,310,15.117,13.589,13.736,13.574,13.784
