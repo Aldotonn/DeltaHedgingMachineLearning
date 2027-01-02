@@ -1,0 +1,17 @@
+# Dataset (download separately, see README.md)
+data/
+
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Temporary file written by check_env.py
+_check.parquet.gzip
+
+# macOS
+.DS_Store
